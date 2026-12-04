@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Catalog — live from FCCU portal (unofficial)</title>
+<link rel="stylesheet" href="css/app.css">
+<style>
+  :root { --band:#F3F5F8; }
+  * { box-sizing: border-box; }
+  body { font-size:14px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
+  main > .panel { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; }
+  .status { font-size:14px; }
+  .status { border-radius:8px; padding:10px 14px; margin:0 0 16px; border:1px solid #C6E2D4; background:var(--greenbg); }
+  .status.busy { border-color:#D9DFEB; background:var(--rem); }
+  .status.busy b::before { content:''; display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--ink2); margin-right:7px; animation:blink 1s infinite; }
+  .status.err { border-color:#F3C9C3; background:var(--redbg); }
+  @keyframes blink { 50% { opacity:.2; } }
+  fieldset.q { border:1px solid var(--line); border-radius:var(--radius); padding:10px 16px 12px; margin:0 0 12px; }
+  .grid { display:grid; grid-template-columns: 150px 1fr 120px 1fr; gap:7px 14px; align-items:center; }
+  .grid label { font-weight:bold; }
+  .full { grid-column: 1 / -1; color:#333; margin-top:4px; }
+  select, input[type=text], input[type=time] { width:100%; }
+  #term { background:#d4d4d4; }
+  .days label { font-weight:normal; margin-right:10px; white-space:nowrap; }
+  .btnrow { text-align:center; margin-top:10px; }
+  .note { background:#fff8e1; border:1px solid #f0d58a; padding:10px 12px; border-radius:4px; margin:8px 0; }
+  .note code { background:#fff; padding:1px 4px; border:1px solid #eadb9f; }
+  .deptgrid { display:grid; grid-template-columns: repeat(auto-fill,minmax(230px,1fr)); gap:6px; margin:8px 0 14px; }
+  .dept { border:1px solid var(--line); border-radius:4px; padding:6px 9px; cursor:pointer; background:#fafaff; }
+  .dept:hover, .dept.on { background:#e6e6fa; border-color:var(--navy2); }
+  .dept code { color:var(--navy); font-weight:bold; margin-right:4px; }
+  table.res { width:100%; border-collapse:collapse; margin-top:6px; }
+  table.res th { text-align:left; font-weight:normal; color:#333; border-bottom:2px solid #777; padding:6px; vertical-align:bottom; }
+  table.res td { padding:5px 6px; vertical-align:top; }
+  tbody.sec:nth-of-type(odd) td { background:var(--band); }
+  tr.sub td.m { border-top:1px solid #888; }
+  .code { white-space:nowrap; }
+  .warn { color:#fff; background:#c62828; border-radius:50%; display:inline-block; width:18px; height:18px; text-align:center; font-weight:bold; font-size:12px; line-height:18px; margin-right:4px; }
+  .few { color:#b26a00; font-weight:bold; }
+  .det { cursor:pointer; border:none; background:none; font-size:16px; color:var(--navy); padding:0 4px; }
+  .muted { color:var(--muted); }
+  #count { color:var(--muted); margin:6px 0; }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; z-index:9; }
+  .modal { background:#fff; width:min(560px,92vw); border-radius:6px; padding:16px 18px; box-shadow:0 8px 30px rgba(0,0,0,.25); }
+  .modal dl { display:grid; grid-template-columns:130px 1fr; gap:6px 10px; margin:0; }
+  .modal dt { color:var(--navy); text-decoration:underline; font-size:13px; }
+  .modal dd { margin:0; white-space:pre-line; }
+  .x { float:right; border:none; background:#eee; border-radius:50%; width:26px; height:26px; }
+  footer { text-align:center; color:var(--muted); font-size:12px; margin:0 0 30px; }
+  @media (max-width:800px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="logo" href="login.html"><i>FC</i><span><b>Course Advisor</b><small>Forman Christian College</small></span></a>
+  <nav><a href="setup.html">Setup</a><a href="progress.html">Remaining courses</a><a href="plan.html">Next semester</a><a href="advisor.html">Advisor chat</a><a href="home.html" class="on">Course catalog</a></nav>
+  <div class="acct"><a class="muted" href="https://mysis-fccollege.empower-xl.com/fusebox.cfm?fuseaction=CourseCatalog&rpt=1" target="_blank" rel="noopener">Official portal</a></div>
+</div></header>
+
+<main>
+  <div class="pagehead"><h2>Course catalog</h2><p>Every section offered on the FCCU portal, fetched live when you choose a term and department.</p></div>
+  <div class="panel">
+  <div id="status" class="status" hidden></div>
+
+  <fieldset class="q">
+    <div class="grid">
+      <div class="full">To begin, please select a Term:</div>
+      <label for="term">Term:</label>
+      <select id="term"><option value="">----</option></select>
+      <label for="kind">Show terms:</label>
+      <select id="kind">
+        <option value="all">All terms (as on the portal)</option>
+        <option value="regular">Regular only (Spring / Summer / Fall)</option>
+      </select>
+      <div class="full">Please select other criteria to narrow your search:</div>
+      <label for="desc">Description Search:</label>
+      <input type="text" id="desc" placeholder="e.g. Artificial, Database">
+      <label for="seats">Seats:</label>
+      <select id="seats"><option value="">----</option><option value="open">Open sections only</option><option value="full">Full sections only</option></select>
+      <label for="dept">Department:</label>
+      <select id="dept"><option value="">----</option></select>
+      <label for="course">Course:</label>
+      <select id="course"><option value="">----</option></select>
+      <label for="inst">Instructor:</label>
+      <select id="inst"><option value="">----</option></select>
+      <label for="level">Level:</label>
+      <select id="level"><option value="">----</option><option>100</option><option>200</option><option>300</option><option>400</option></select>
+      <label for="after">Starts after:</label>
+      <input type="time" id="after">
+      <label for="before">Ends before:</label>
+      <input type="time" id="before">
+      <div class="full">Please use the 24-hour clock format for times (24HH:MM)</div>
+      <label>Days:</label>
+      <div class="days" style="grid-column: 2 / -1" id="days"></div>
+    </div>
+    <div class="btnrow"><button class="primary" id="go">Search (live)</button> <button id="reset">Reset filters</button></div>
+  </fieldset>
+
+  <div id="deptBox"></div>
+  <div id="msg"></div>
+  <div id="count"></div>
+  <table class="res" id="res" hidden>
+    <thead><tr><th>Course</th><th>Credit</th><th>Classroom</th><th>Schedule</th><th>Instructor</th><th>Offer</th><th>Available</th><th></th></tr></thead>
+  </table>
+  </div>
+</main>
+<footer>Data is fetched live from the public catalog each time you choose a term, department or click Search. Always confirm on the official portal.</footer>
+
+<div class="modal-bg" id="mbg"><div class="modal" id="modal"></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DAYS = [["M","Mon"],["T","Tue"],["W","Wed"],["R","Thu"],["F","Fri"],["S","Sat"],["U","Sun"]];
+const isRegular = id => /^\d{4}(SP|SU|FA)$/.test(id);
+let TERMS = [], DEPTS = [], SECTIONS = [];
+
+$("days").innerHTML = DAYS.map(([d, n]) => `<label>${n} <input type="checkbox" value="${d}"></label>`).join("");
+
+function status(kind, text) {
+  const el = $("status"); el.hidden = false;
+  el.className = "status" + (kind === "busy" ? " busy" : kind === "err" ? " err" : "");
+  el.innerHTML = `<b>${kind === "busy" ? "Fetching live from portal" : kind === "err" ? "Problem" : "Live"}</b> · ${text}`;
+}
+
+async function api(path, label) {
+  status("busy", esc(label) + "…");
+  const r = await fetch(path, {cache: "no-store"});
+  const d = await r.json();
+  if (!r.ok || d.error) { status("err", esc(d.error || r.statusText)); throw new Error(d.error); }
+  status("ok", `${esc(label)} — fetched at ${esc(d.fetched_at)}`);
+  return d;
+}
+
+async function loadTerms() {
+  const d = await api("/api/terms", "Reading terms from the portal");
+  TERMS = d.terms;
+  fillTerms();
+}
+
+function fillTerms() {
+  const keep = $("term").value;
+  const list = TERMS.filter(([id]) => $("kind").value === "all" || isRegular(id));
+  $("term").innerHTML = `<option value="">----</option>` + list.map(([id, n]) => `<option value="${esc(id)}">${esc(n)}</option>`).join("");
+  if (list.some(([id]) => id === keep)) $("term").value = keep;
+}
+
+async function onTerm() {
+  const term = $("term").value;
+  DEPTS = []; SECTIONS = []; renderResults(); $("deptBox").innerHTML = "";
+  $("dept").innerHTML = `<option value="">----</option>`;
+  if (!term) return;
+  const d = await api(`/api/departments?term=${encodeURIComponent(term)}`, `Departments for ${$("term").selectedOptions[0].text}`);
+  DEPTS = d.departments;
+  $("dept").innerHTML = `<option value="">---- (all departments)</option>` + DEPTS.map(([c, n]) => `<option value="${esc(c)}">${esc(n)}</option>`).join("");
+  $("deptBox").innerHTML = `<b>Departments offering classes in this term (${DEPTS.length})</b> — click one to fetch its sections live
+    <div class="deptgrid">${DEPTS.map(([c, n]) => `<div class="dept" data-c="${esc(c)}"><code>${esc(c)}</code>${esc(n)}</div>`).join("")}</div>`;
+  document.querySelectorAll(".dept").forEach(el => el.onclick = () => { $("dept").value = el.dataset.c; search(); });
+}
+
+async function search() {
+  const term = $("term").value, dept = $("dept").value;
+  if (!term) { alert("Please select a term to begin"); return; }
+  document.querySelectorAll(".dept").forEach(el => el.classList.toggle("on", el.dataset.c === dept));
+  const label = `Sections for ${dept ? $("dept").selectedOptions[0].text : "all departments"}, ${$("term").selectedOptions[0].text}`;
+  const d = await api(`/api/sections?term=${encodeURIComponent(term)}&dept=${encodeURIComponent(dept)}&descr=${encodeURIComponent($("desc").value.trim())}`, label);
+  SECTIONS = d.sections;
+  const titles = [...new Set(SECTIONS.map(s => s.title))].sort();
+  $("course").innerHTML = `<option value="">----</option>` + titles.map(t => `<option>${esc(t)}</option>`).join("");
+  const inst = [...new Set(SECTIONS.map(s => s.instructor).filter(Boolean))].sort();
+  $("inst").innerHTML = `<option value="">----</option>` + inst.map(i => `<option>${esc(i)}</option>`).join("");
+  renderResults();
+}
+
+const toMin = t => t ? (+t.slice(0, 2)) * 60 + (+t.slice(3, 5)) : null;
+
+function renderResults() {
+  const table = $("res");
+  table.querySelectorAll("tbody").forEach(x => x.remove());
+  $("msg").innerHTML = ""; $("count").textContent = "";
+  if (!SECTIONS.length) { table.hidden = true; return; }
+  const course = $("course").value, inst = $("inst").value, lvl = $("level").value, seats = $("seats").value;
+  const after = toMin($("after").value), before = toMin($("before").value);
+  const days = [...document.querySelectorAll("#days input:checked")].map(i => i.value);
+  const rows = SECTIONS.filter(s => {
+    if (course && s.title !== course) return false;
+    if (inst && s.instructor !== inst) return false;
+    if (lvl && !new RegExp(`\\s${lvl[0]}\\d\\d`).test(s.code)) return false;
+    if (seats === "open" && !(s.available > 0)) return false;
+    if (seats === "full" && s.available !== 0) return false;
+    for (const m of s.meetings) {
+      if (!m.start) continue;
+      if (days.length && [...m.days].some(x => !days.includes(x))) return false;
+      if (after !== null && toMin(m.start) < after) return false;
+      if (before !== null && toMin(m.end) > before) return false;
+    }
+    return true;
+  });
+  $("count").textContent = `${rows.length} section(s) · ${new Set(rows.map(r => r.code)).size} course(s)`;
+  rows.forEach((s, idx) => {
+    const tb = document.createElement("tbody"); tb.className = "sec";
+    const ms = s.meetings.length ? s.meetings : [{}];
+    const last = ms.length - 1;
+    const avail = s.available === 0 ? `<b style="color:#c62828">0</b>` : s.available !== null && s.available <= 2 ? `<span class="few">${s.available}</span>` : (s.available ?? "");
+    tb.innerHTML = ms.map((m, i) => `<tr class="${i ? "sub" : ""}">
+      <td class="code">${i ? "" : `${s.available === 0 ? '<span class="warn" title="Section full">!</span>' : ""}<b>${esc(s.code)}&nbsp;&nbsp;${esc(s.section)}</b><br>${esc(s.title)}`}</td>
+      <td>${i ? "" : (s.credits != null ? Number(s.credits).toFixed(2) : "")}</td>
+      <td class="m">${esc(m.room || "TBD").replace(" ", "<br>")}</td>
+      <td class="m">${m.start_date ? "start:" + esc(m.start_date) + "<br>" : ""}${esc(m.days || "")}<br>${m.start ? esc(m.start) + " - " + esc(m.end) : ""}</td>
+      <td class="m">${esc(s.instructor || "")}</td>
+      <td>${i === last ? (s.offer ?? "") : ""}</td>
+      <td>${i === last ? avail : ""}</td>
+      <td>${i === last && s.detail ? `<button class="det" title="Detail" data-i="${idx}">☰</button>` : ""}</td></tr>`).join("");
+    table.appendChild(tb);
+  });
+  table.querySelectorAll(".det").forEach(btn => btn.onclick = () => detail(rows[+btn.dataset.i]));
+  table.hidden = !rows.length;
+  if (!rows.length) $("msg").innerHTML = `<div class="note">No sections match these filters.</div>`;
+}
+
+async function detail(s) {
+  const d = s.detail;
+  const info = await api(`/api/detail?cid=${encodeURIComponent(d.cid)}&fuseaction=${encodeURIComponent(d.fuseaction)}&token=${encodeURIComponent(d.token)}`,
+                         `Detail for ${s.code} ${s.section}`);
+  $("modal").innerHTML = `<button class="x" onclick="document.getElementById('mbg').style.display='none'">×</button>
+    <dl><dt>Course</dt><dd><b>${esc(info.course || s.code)}</b> — section ${esc(s.section)}</dd>
+    <dt></dt><dd><b>${esc(info.title || s.title)}</b></dd>
+    <dt>End Date</dt><dd>${esc(info.end_date || "")}</dd>
+    <dt>Prerequisite</dt><dd>${esc(info.prerequisite || "not listed")}</dd>
+    <dt>Course Notes</dt><dd>${esc(info.notes || "")}</dd>
+    <dt>Seats</dt><dd>Offered ${esc(s.offer)} · Available ${esc(s.available)}</dd>
+    <dt>Course Credit</dt><dd>${esc(s.credits)}</dd>
+    <dt>Schedule</dt><dd>${s.meetings.map(m => `${esc(m.room)} · ${esc(m.days)} ${m.start ? esc(m.start) + "–" + esc(m.end) : "TBD"}`).join("\n")}</dd></dl>`;
+  $("mbg").style.display = "flex";
+}
+$("mbg").onclick = e => { if (e.target.id === "mbg") e.target.style.display = "none"; };
+
+$("kind").onchange = fillTerms;
+$("term").onchange = () => onTerm().catch(() => {});
+$("dept").onchange = () => search().catch(() => {});
+$("go").onclick = () => search().catch(() => {});
+$("desc").addEventListener("keydown", e => { if (e.key === "Enter") search().catch(() => {}); });
+["course", "inst", "level", "seats", "after", "before"].forEach(id => $(id).onchange = renderResults);
+$("days").onchange = renderResults;
+$("reset").onclick = () => { ["after", "before"].forEach(i => $(i).value = ""); ["course", "inst", "level", "seats"].forEach(i => $(i).value = "");
+  document.querySelectorAll("#days input").forEach(i => i.checked = false); renderResults(); };
+
+if (location.protocol === "file:") {
+  $("msg").innerHTML = `<div class="note">This page needs the live scraper. In this folder run <code>python scraper.py</code> — it opens this page at http://localhost:8000/home.html</div>`;
+} else {
+  loadTerms().catch(() => {});
+}
+</script>
+</body>
+</html>

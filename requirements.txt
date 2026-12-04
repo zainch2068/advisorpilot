@@ -1,0 +1,6 @@
+requests>=2.31
+beautifulsoup4>=4.12      # live portal + degree-audit pages
+pdfplumber>=0.11          # degree-audit PDFs
+pydantic>=2.6             # validates the student's course records
+pytest>=8                 # automated tests
+langgraph>=1.0          # AdvisorPilot agent workflow

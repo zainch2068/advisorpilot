@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · FCCU Course Advisor</title>
+<link rel="stylesheet" href="css/app.css">
+<style>
+  body { min-height:100vh; display:grid; grid-template-columns:minmax(360px, 46%) 1fr; }
+  .side { background:var(--ink); color:#E6EAF2; padding:48px 56px; display:flex; flex-direction:column; }
+  .side .logo { color:#fff; } .side .logo small { color:#AEB8CC; }
+  .side .logo i { background:#fff; color:var(--ink); }
+  .side h1 { font-family:var(--serif); font-weight:500; color:#fff; font-size:40px; line-height:1.15; letter-spacing:-.015em; margin:auto 0 18px; max-width:15ch; }
+  .side > p { color:#AEB8CC; max-width:42ch; margin:0 0 36px; font-size:16px; }
+  .side ol { list-style:none; padding:0; margin:0 0 auto; counter-reset:n; max-width:44ch; }
+  .side li { counter-increment:n; display:grid; grid-template-columns:32px 1fr; gap:12px; padding:14px 0; border-top:1px solid rgba(255,255,255,.12); }
+  .side li::before { content:counter(n); width:28px; height:28px; border-radius:50%; border:1.5px solid var(--gold); color:var(--gold);
+                     font-weight:700; font-size:13px; display:grid; place-items:center; }
+  .side li b { color:#fff; font-weight:600; display:block; } .side li span { color:#AEB8CC; font-size:14px; }
+  .side footer { color:#7F8AA3; font-size:13px; margin-top:36px; }
+  .form { display:grid; place-items:center; padding:40px 24px; }
+  .box { width:100%; max-width:380px; }
+  .box h2 { font-size:28px; margin-bottom:4px; } .box > p { color:var(--muted); margin:0 0 26px; }
+  .field { display:block; margin-bottom:16px; } .field span { display:block; font-size:14px; font-weight:600; color:var(--ink); margin-bottom:6px; }
+  .field input { width:100%; padding:11px 12px; font-size:15px; }
+  .go { width:100%; justify-content:center; padding:12px; font-size:15px; margin-top:6px; }
+  .switch { margin-top:22px; text-align:center; color:var(--muted); font-size:14px; }
+  @media (max-width:860px) { body { grid-template-columns:1fr; } .side { padding:32px 24px; } .side h1 { font-size:30px; margin-top:32px; } .side ol, .side footer { display:none; } }
+</style>
+</head>
+<body>
+<aside class="side">
+  <a class="logo" href="login.html"><i>FC</i><span><b>Course Advisor</b><small>Forman Christian College</small></span></a>
+  <h1>Plan your degree one semester at a time.</h1>
+  <p>Your transcript and degree audit, matched against what the university is offering this term.</p>
+  <ol>
+    <li><div><b>Add your courses</b><span>Pick what you have taken from the course list.</span></div></li>
+    <li><div><b>Choose your catalog</b><span>Your department's degree audit, straight from fccollege.edu.pk.</span></div></li>
+    <li><div><b>Get three timetables</b><span>Open seats, no clashes, at the credit hours you choose.</span></div></li>
+  </ol>
+  <footer>Course data is read live from the FCCU portal.</footer>
+</aside>
+<section class="form">
+  <div class="box">
+    <h2 id="title">Sign in</h2>
+    <p id="sub">Welcome back. Continue where you left off.</p>
+    <div id="msg"></div>
+    <form id="f" novalidate>
+      <label class="field" id="nameRow" hidden><span>Full name</span><input id="name" autocomplete="name"></label>
+      <label class="field"><span>Username</span><input id="user" autocomplete="username" required></label>
+      <label class="field"><span>Password</span><input id="pass" type="password" autocomplete="current-password" required></label>
+      <button class="primary go" id="go">Sign in</button>
+    </form>
+    <div class="switch" id="switch"></div>
+  </div>
+</section>
+<script src="js/app.js"></script>
+<script>
+let mode = "in";
+function setMode(m) {
+  mode = m; const up = m === "up";
+  $("nameRow").hidden = !up; $("go").textContent = up ? "Create account" : "Sign in"; $("title").textContent = up ? "Create your account" : "Sign in";
+  $("sub").textContent = up ? "It takes a minute. Your documents stay in your account." : "Welcome back. Continue where you left off.";
+  $("pass").autocomplete = up ? "new-password" : "current-password"; $("msg").innerHTML = "";
+  $("switch").innerHTML = up ? `Already have an account? <button class="link" type="button" onclick="setMode('in')">Sign in</button>`
+                             : `New here? <button class="link" type="button" onclick="setMode('up')">Create an account</button>`;
+  (up ? $("name") : $("user")).focus();
+}
+setMode(new URLSearchParams(location.search).get("new") ? "up" : "in");
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  if (!$("user").value.trim() || !$("pass").value) return fail($("msg"), "Enter your username and password.");
+  $("go").disabled = true;
+  try {
+    const d = await api(mode === "up" ? "/api/signup" : "/api/login", { username: $("user").value, password: $("pass").value, name: $("name").value });
+    localStorage.setItem(TOKEN_KEY, d.token);
+    const s = (await api("/api/me")).setup, next = new URLSearchParams(location.search).get("next");
+    location.href = next || (s.transcript && s.catalog && s.answers ? "progress.html" : "setup.html");
+  } catch (err) { fail($("msg"), err); $("go").disabled = false; }
+};
+</script>
+</body>
+</html>

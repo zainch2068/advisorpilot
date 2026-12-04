@@ -1,0 +1,20 @@
+# Python / tools
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Personal data — never upload (real accounts, transcripts, plans)
+database/*.db
+outputs/plans/*
+!outputs/plans/README.md
+logs/
+
+# Local / OS files
+*.rar
+*.zip
+.vscode/
+.DS_Store
+Thumbs.db
+docs/_tmp.html

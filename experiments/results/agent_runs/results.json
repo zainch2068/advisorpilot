@@ -1,0 +1,667 @@
+{
+  "model": null,
+  "profiles": [
+    {
+      "id": "P01_on_track_ai",
+      "message": "I want to become a machine learning engineer and finish by 8th semester with 15 credits. Suggest my courses for next semester.",
+      "steps": [
+        "load_memory",
+        "understand_goal",
+        "read_transcript",
+        "search_catalog",
+        "check_eligibility",
+        "build_timetable",
+        "review",
+        "explain:rules",
+        "save_plan",
+        "save_memory"
+      ],
+      "goal": {
+        "interests": [
+          "AI & Data Science"
+        ],
+        "credits_per_semester": 15,
+        "target_semesters": 8,
+        "use_summer": null,
+        "wants_plan": true,
+        "source": "rules"
+      },
+      "seconds": 0.22,
+      "tool_calls": 7,
+      "tools": [
+        "Interest & Goal Extractor",
+        "Transcript Reader",
+        "Course Catalog Search",
+        "Eligibility Checker",
+        "Timetable Builder",
+        "Plan Reviewer",
+        "File Saver"
+      ],
+      "tool_log": [
+        "[Tool Called]: Interest & Goal Extractor \u2014 interests=['AI & Data Science'], credits=15, target=8, wants_plan=True [rules] (0.0s)",
+        "[Tool Called]: Transcript Reader \u2014 20 completed, 0 in progress, 0 registered, CGPA 3.39 (0.0s)",
+        "[Tool Called]: Course Catalog Search \u2014 77 sections offered in 2027SP; 37 courses in all departments (0.0s)",
+        "[Tool Called]: Eligibility Checker \u2014 13 eligible, 9 blocked, credit target 15, on track (0.0s)",
+        "[Tool Called]: Timetable Builder \u2014 3 option(s): 15 cr, 15 cr, 15 cr (0.06s)",
+        "[Tool Called]: Plan Reviewer \u2014 all options pass (0.0s)",
+        "[Tool Called]: File Saver \u2014 saved 20261204-120748_2027SP.md and .json (0.09s)"
+      ],
+      "explanation": "This 15-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 303, COMP 300, COMP 301, COMP 401, COMP 302 are required for graduation. COMP 302 matches your interest in AI & Data Science. You can finish in 8 semesters at 15 credit hours per semester.",
+      "option1": [
+        "COMP 303-A",
+        "COMP 300-A",
+        "COMP 301-A",
+        "COMP 401-A",
+        "COMP 302-B"
+      ],
+      "credits": 15.0,
+      "target": 15,
+      "options": 3,
+      "rebuilds": 0,
+      "review_ok": true,
+      "files": {
+        "markdown": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p01_on_track_ai/20261204-120748_2027SP.md",
+        "json": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p01_on_track_ai/20261204-120748_2027SP.json",
+        "summary": "saved 20261204-120748_2027SP.md and .json"
+      },
+      "invented_codes_flagged": 0,
+      "reply": "Here's your plan for Spring 2027 (15 credit hours, no clashes): COMP 303 Design and Analysis of Algorithms (sec A), COMP 300 Software Engineering (sec A), COMP 301 Operating Systems (sec A), COMP 401 Professional Ethics in Computing (sec A), COMP 302 Database Systems (sec B). I also made 2 backup plan(s). \n\nThis 15-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 303, COMP 300, COMP 301, COMP 401, COMP 302 are required for graduation. COMP 302 matches your interest in AI & Data Science. You can finish in 8 semesters at 15 credit hours per semester.",
+      "checks": {
+        "goal_interests": true,
+        "goal_credits": true,
+        "goal_target": true,
+        "route": true,
+        "needs_choice": true,
+        "plan_valid": true,
+        "has_plan": true,
+        "credit_target": true,
+        "interest_course_in_some_option": true
+      },
+      "errors": []
+    },
+    {
+      "id": "P02_web_18_credits",
+      "message": "I'm interested in web and mobile app development. Please make me a timetable with 18 credits.",
+      "steps": [
+        "load_memory",
+        "understand_goal",
+        "read_transcript",
+        "search_catalog",
+        "check_eligibility",
+        "build_timetable",
+        "review",
+        "explain:rules",
+        "save_plan",
+        "save_memory"
+      ],
+      "goal": {
+        "interests": [
+          "Web & Mobile"
+        ],
+        "credits_per_semester": 18,
+        "target_semesters": null,
+        "use_summer": null,
+        "wants_plan": true,
+        "source": "rules"
+      },
+      "seconds": 0.42,
+      "tool_calls": 7,
+      "tools": [
+        "Interest & Goal Extractor",
+        "Transcript Reader",
+        "Course Catalog Search",
+        "Eligibility Checker",
+        "Timetable Builder",
+        "Plan Reviewer",
+        "File Saver"
+      ],
+      "tool_log": [
+        "[Tool Called]: Interest & Goal Extractor \u2014 interests=['Web & Mobile'], credits=18, target=None, wants_plan=True [rules] (0.0s)",
+        "[Tool Called]: Transcript Reader \u2014 25 completed, 0 in progress, 0 registered, CGPA 3.42 (0.0s)",
+        "[Tool Called]: Course Catalog Search \u2014 77 sections offered in 2027SP; 37 courses in all departments (0.0s)",
+        "[Tool Called]: Eligibility Checker \u2014 14 eligible, 3 blocked, credit target 18, on track (0.0s)",
+        "[Tool Called]: Timetable Builder \u2014 3 option(s): 18 cr, 18 cr, 18 cr (0.27s)",
+        "[Tool Called]: Plan Reviewer \u2014 all options pass (0.0s)",
+        "[Tool Called]: File Saver \u2014 saved 20261204-120749_2027SP.md and .json (0.09s)"
+      ],
+      "explanation": "This 18-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 497A, COMP 301, COMP 401, COMP 420, COMP 451 are required for graduation. CSCS 480 matches your interest in Web & Mobile. You can finish in 8 semesters at 18 credit hours per semester.",
+      "option1": [
+        "COMP 497A-A",
+        "COMP 301-A",
+        "COMP 401-A",
+        "COMP 420-A",
+        "COMP 451-B",
+        "CSCS 480-A"
+      ],
+      "credits": 18.0,
+      "target": 18,
+      "options": 3,
+      "rebuilds": 0,
+      "review_ok": true,
+      "files": {
+        "markdown": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p02_web_18_credits/20261204-120749_2027SP.md",
+        "json": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p02_web_18_credits/20261204-120749_2027SP.json",
+        "summary": "saved 20261204-120749_2027SP.md and .json"
+      },
+      "invented_codes_flagged": 0,
+      "reply": "Here's your plan for Spring 2027 (18 credit hours, no clashes): COMP 497A Senior Project I (sec A), COMP 301 Operating Systems (sec A), COMP 401 Professional Ethics in Computing (sec A), COMP 420 Theory of Automata (sec A), COMP 451 Compiler Construction (sec B), CSCS 480 Cloud Computing (sec A). I also made 2 backup plan(s). \n\nThis 18-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 497A, COMP 301, COMP 401, COMP 420, COMP 451 are required for graduation. CSCS 480 matches your interest in Web & Mobile. You can finish in 8 semesters at 18 credit hours",
+      "checks": {
+        "goal_interests": true,
+        "goal_credits": true,
+        "route": true,
+        "needs_choice": true,
+        "plan_valid": true,
+        "has_plan": true,
+        "credit_target": true,
+        "interest_course_in_some_option": true
+      },
+      "errors": []
+    },
+    {
+      "id": "P03_behind_schedule",
+      "message": "Plan my next semester, I want to graduate on time by 8th semester with 12 credits.",
+      "steps": [
+        "load_memory",
+        "understand_goal",
+        "read_transcript",
+        "search_catalog",
+        "check_eligibility",
+        "save_memory"
+      ],
+      "goal": {
+        "interests": [],
+        "credits_per_semester": 12,
+        "target_semesters": 8,
+        "use_summer": null,
+        "wants_plan": true,
+        "source": "rules"
+      },
+      "seconds": 0.04,
+      "tool_calls": 4,
+      "tools": [
+        "Interest & Goal Extractor",
+        "Transcript Reader",
+        "Course Catalog Search",
+        "Eligibility Checker"
+      ],
+      "tool_log": [
+        "[Tool Called]: Interest & Goal Extractor \u2014 interests=-, credits=12, target=8, wants_plan=True [rules] (0.0s)",
+        "[Tool Called]: Transcript Reader \u2014 15 completed, 0 in progress, 0 registered, CGPA 3.37 (0.0s)",
+        "[Tool Called]: Course Catalog Search \u2014 77 sections offered in 2027SP; 37 courses in all departments (0.0s)",
+        "[Tool Called]: Eligibility Checker \u2014 13 eligible, 13 blocked, credit target 12, behind schedule (0.0s)"
+      ],
+      "explanation": "",
+      "invented_codes_flagged": 0,
+      "reply": "At 12 credit hours you cannot finish in 8 semesters (75 credits left, room for 24). You can: add 5 semester(s) and finish in semester 13. Tell me which you prefer (or choose it in the app) and I'll build the plan.",
+      "checks": {
+        "goal_interests": true,
+        "goal_credits": true,
+        "goal_target": true,
+        "route": true,
+        "needs_choice": true
+      },
+      "errors": []
+    },
+    {
+      "id": "P04_failed_course_security",
+      "message": "I failed a course last term. Which courses should I take next semester? I like cybersecurity.",
+      "steps": [
+        "load_memory",
+        "understand_goal",
+        "read_transcript",
+        "search_catalog",
+        "check_eligibility",
+        "build_timetable",
+        "review",
+        "explain:rules",
+        "save_plan",
+        "save_memory"
+      ],
+      "goal": {
+        "interests": [
+          "Cybersecurity & Networks"
+        ],
+        "credits_per_semester": null,
+        "target_semesters": null,
+        "use_summer": null,
+        "wants_plan": true,
+        "source": "rules"
+      },
+      "seconds": 0.17,
+      "tool_calls": 7,
+      "tools": [
+        "Interest & Goal Extractor",
+        "Transcript Reader",
+        "Course Catalog Search",
+        "Eligibility Checker",
+        "Timetable Builder",
+        "Plan Reviewer",
+        "File Saver"
+      ],
+      "tool_log": [
+        "[Tool Called]: Interest & Goal Extractor \u2014 interests=['Cybersecurity & Networks'], credits=None, target=None, wants_plan=True [rules] (0.0s)",
+        "[Tool Called]: Transcript Reader \u2014 19 completed, 0 in progress, 0 registered, CGPA 3.24 (0.0s)",
+        "[Tool Called]: Course Catalog Search \u2014 77 sections offered in 2027SP; 37 courses in all departments (0.0s)",
+        "[Tool Called]: Eligibility Checker \u2014 11 eligible, 12 blocked, credit target 17, on track (0.0s)",
+        "[Tool Called]: Timetable Builder \u2014 3 option(s): 15 cr, 15 cr, 15 cr (0.03s)",
+        "[Tool Called]: Plan Reviewer \u2014 all options pass (0.0s)",
+        "[Tool Called]: File Saver \u2014 saved 20261204-120749_2027SP.md and .json (0.09s)"
+      ],
+      "explanation": "This 15-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 220, COMP 300, COMP 301, COMP 401, COMP 311 are required for graduation. COMP 311 matches your interest in Cybersecurity & Networks. You can finish in 8 semesters at 17 credit hours per semester.",
+      "option1": [
+        "COMP 220-A",
+        "COMP 300-A",
+        "COMP 301-A",
+        "COMP 401-A",
+        "COMP 311-C"
+      ],
+      "credits": 15.0,
+      "target": 17,
+      "options": 3,
+      "rebuilds": 0,
+      "review_ok": true,
+      "files": {
+        "markdown": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p04_failed_course_security/20261204-120749_2027SP.md",
+        "json": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p04_failed_course_security/20261204-120749_2027SP.json",
+        "summary": "saved 20261204-120749_2027SP.md and .json"
+      },
+      "invented_codes_flagged": 0,
+      "reply": "Here's your plan for Spring 2027 (15 credit hours, no clashes): COMP 220 Data Structures (sec A), COMP 300 Software Engineering (sec A), COMP 301 Operating Systems (sec A), COMP 401 Professional Ethics in Computing (sec A), COMP 311 Computer Networks (sec C). I also made 2 backup plan(s). \n\nThis 15-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 220, COMP 300, COMP 301, COMP 401, COMP 311 are required for graduation. COMP 311 matches your interest in Cybersecurity & Networks. You can finish in 8 semesters at 17 credit hours per semester.",
+      "checks": {
+        "goal_interests": true,
+        "route": true,
+        "needs_choice": true,
+        "plan_valid": true,
+        "has_plan": true,
+        "credit_target": true,
+        "includes_COMP 220": true,
+        "interest_course_in_some_option": true
+      },
+      "errors": []
+    },
+    {
+      "id": "P05_medical_background",
+      "message": "I came from a pre-medical background. Suggest my courses for next semester, 18 credits.",
+      "steps": [
+        "load_memory",
+        "understand_goal",
+        "read_transcript",
+        "search_catalog",
+        "check_eligibility",
+        "build_timetable",
+        "review",
+        "explain:rules",
+        "save_plan",
+        "save_memory"
+      ],
+      "goal": {
+        "interests": [],
+        "credits_per_semester": 18,
+        "target_semesters": null,
+        "use_summer": null,
+        "wants_plan": true,
+        "source": "rules"
+      },
+      "seconds": 0.17,
+      "tool_calls": 7,
+      "tools": [
+        "Interest & Goal Extractor",
+        "Transcript Reader",
+        "Course Catalog Search",
+        "Eligibility Checker",
+        "Timetable Builder",
+        "Plan Reviewer",
+        "File Saver"
+      ],
+      "tool_log": [
+        "[Tool Called]: Interest & Goal Extractor \u2014 interests=-, credits=18, target=None, wants_plan=True [rules] (0.0s)",
+        "[Tool Called]: Transcript Reader \u2014 4 completed, 0 in progress, 0 registered, CGPA 3.57 (0.0s)",
+        "[Tool Called]: Course Catalog Search \u2014 77 sections offered in 2027SP; 37 courses in all departments (0.0s)",
+        "[Tool Called]: Eligibility Checker \u2014 11 eligible, 22 blocked, credit target 18, on track (0.0s)",
+        "[Tool Called]: Timetable Builder \u2014 3 option(s): 18 cr, 18 cr, 18 cr (0.03s)",
+        "[Tool Called]: Plan Reviewer \u2014 all options pass (0.0s)",
+        "[Tool Called]: File Saver \u2014 saved 20261204-120749_2027SP.md and .json (0.09s)"
+      ],
+      "explanation": "This 18-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 401, MATH 101, MATH 120, STAT 210, URDU 101, WRCM 102 are required for graduation. You can finish in 8 semesters at 18 credit hours per semester.",
+      "option1": [
+        "COMP 401-A",
+        "MATH 101-A",
+        "MATH 120-A",
+        "STAT 210-A",
+        "URDU 101-B",
+        "WRCM 102-A"
+      ],
+      "credits": 18.0,
+      "target": 18,
+      "options": 3,
+      "rebuilds": 0,
+      "review_ok": true,
+      "files": {
+        "markdown": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p05_medical_background/20261204-120749_2027SP.md",
+        "json": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p05_medical_background/20261204-120749_2027SP.json",
+        "summary": "saved 20261204-120749_2027SP.md and .json"
+      },
+      "invented_codes_flagged": 0,
+      "reply": "Here's your plan for Spring 2027 (18 credit hours, no clashes): COMP 401 Professional Ethics in Computing (sec A), MATH 101 Pre-Calculus I (sec A), MATH 120 Calculus I (sec A), STAT 210 Probability and Statistics (sec A), URDU 101 Urdu Language (sec B), WRCM 102 Writing and Communication II (sec A). I also made 2 backup plan(s). \n\nThis 18-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 401, MATH 101, MATH 120, STAT 210, URDU 101, WRCM 102 are required for graduation. You can finish in 8 semesters at 18 credit hours per semester.",
+      "checks": {
+        "goal_interests": true,
+        "goal_credits": true,
+        "route": true,
+        "needs_choice": true,
+        "plan_valid": true,
+        "has_plan": true,
+        "credit_target": true,
+        "includes_MATH 101": true
+      },
+      "errors": []
+    },
+    {
+      "id": "P06_urdu_exempt_research",
+      "message": "Suggest courses for next semester. I'm into research and theory, maybe a PhD later.",
+      "steps": [
+        "load_memory",
+        "understand_goal",
+        "read_transcript",
+        "search_catalog",
+        "check_eligibility",
+        "build_timetable",
+        "review",
+        "explain:rules",
+        "save_plan",
+        "save_memory"
+      ],
+      "goal": {
+        "interests": [
+          "Theory & Research"
+        ],
+        "credits_per_semester": null,
+        "target_semesters": null,
+        "use_summer": null,
+        "wants_plan": true,
+        "source": "rules"
+      },
+      "seconds": 0.28,
+      "tool_calls": 7,
+      "tools": [
+        "Interest & Goal Extractor",
+        "Transcript Reader",
+        "Course Catalog Search",
+        "Eligibility Checker",
+        "Timetable Builder",
+        "Plan Reviewer",
+        "File Saver"
+      ],
+      "tool_log": [
+        "[Tool Called]: Interest & Goal Extractor \u2014 interests=['Theory & Research'], credits=None, target=None, wants_plan=True [rules] (0.0s)",
+        "[Tool Called]: Transcript Reader \u2014 19 completed, 0 in progress, 0 registered, CGPA 3.41 (0.0s)",
+        "[Tool Called]: Course Catalog Search \u2014 77 sections offered in 2027SP; 37 courses in all departments (0.0s)",
+        "[Tool Called]: Eligibility Checker \u2014 14 eligible, 9 blocked, credit target 17, on track (0.0s)",
+        "[Tool Called]: Timetable Builder \u2014 3 option(s): 15 cr, 15 cr, 15 cr (0.12s)",
+        "[Tool Called]: Plan Reviewer \u2014 all options pass (0.0s)",
+        "[Tool Called]: File Saver \u2014 saved 20261204-120749_2027SP.md and .json (0.1s)"
+      ],
+      "explanation": "This 15-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 303, COMP 300, COMP 301, COMP 401, COMP 302 are required for graduation. COMP 303 matches your interest in Theory & Research. You can finish in 8 semesters at 17 credit hours per semester.",
+      "option1": [
+        "COMP 303-A",
+        "COMP 300-A",
+        "COMP 301-A",
+        "COMP 401-A",
+        "COMP 302-B"
+      ],
+      "credits": 15.0,
+      "target": 17,
+      "options": 3,
+      "rebuilds": 0,
+      "review_ok": true,
+      "files": {
+        "markdown": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p06_urdu_exempt_research/20261204-120749_2027SP.md",
+        "json": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p06_urdu_exempt_research/20261204-120749_2027SP.json",
+        "summary": "saved 20261204-120749_2027SP.md and .json"
+      },
+      "invented_codes_flagged": 0,
+      "reply": "Here's your plan for Spring 2027 (15 credit hours, no clashes): COMP 303 Design and Analysis of Algorithms (sec A), COMP 300 Software Engineering (sec A), COMP 301 Operating Systems (sec A), COMP 401 Professional Ethics in Computing (sec A), COMP 302 Database Systems (sec B). I also made 2 backup plan(s). \n\nThis 15-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 303, COMP 300, COMP 301, COMP 401, COMP 302 are required for graduation. COMP 303 matches your interest in Theory & Research. You can finish in 8 semesters at 17 credit hours per semester.",
+      "checks": {
+        "goal_interests": true,
+        "route": true,
+        "needs_choice": true,
+        "plan_valid": true,
+        "has_plan": true,
+        "credit_target": true,
+        "excludes_URDU 101": true,
+        "interest_course_in_some_option": true
+      },
+      "errors": []
+    },
+    {
+      "id": "P07_cloud_with_summer",
+      "message": "I want to work in cloud computing and I can study in summer. Plan my next semester with 15 credits.",
+      "steps": [
+        "load_memory",
+        "understand_goal",
+        "read_transcript",
+        "search_catalog",
+        "check_eligibility",
+        "build_timetable",
+        "review",
+        "explain:rules",
+        "save_plan",
+        "save_memory"
+      ],
+      "goal": {
+        "interests": [
+          "Systems & Cloud"
+        ],
+        "credits_per_semester": 15,
+        "target_semesters": null,
+        "use_summer": true,
+        "wants_plan": true,
+        "source": "rules"
+      },
+      "seconds": 0.47,
+      "tool_calls": 7,
+      "tools": [
+        "Interest & Goal Extractor",
+        "Transcript Reader",
+        "Course Catalog Search",
+        "Eligibility Checker",
+        "Timetable Builder",
+        "Plan Reviewer",
+        "File Saver"
+      ],
+      "tool_log": [
+        "[Tool Called]: Interest & Goal Extractor \u2014 interests=['Systems & Cloud'], credits=15, target=None, wants_plan=True [rules] (0.0s)",
+        "[Tool Called]: Transcript Reader \u2014 25 completed, 0 in progress, 0 registered, CGPA 3.42 (0.0s)",
+        "[Tool Called]: Course Catalog Search \u2014 77 sections offered in 2027SP; 37 courses in all departments (0.0s)",
+        "[Tool Called]: Eligibility Checker \u2014 14 eligible, 3 blocked, credit target 15, on track (0.0s)",
+        "[Tool Called]: Timetable Builder \u2014 3 option(s): 15 cr, 15 cr, 15 cr (0.31s)",
+        "[Tool Called]: Plan Reviewer \u2014 all options pass (0.0s)",
+        "[Tool Called]: File Saver \u2014 saved 20261204-120750_2027SP.md and .json (0.11s)"
+      ],
+      "explanation": "This 15-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 497A, COMP 301, COMP 401, COMP 420, COMP 451 are required for graduation. COMP 301 matches your interest in Systems & Cloud. You can finish in 8 semesters at 15 credit hours per semester plus 6 in summers.",
+      "option1": [
+        "COMP 497A-A",
+        "COMP 301-A",
+        "COMP 401-A",
+        "COMP 420-A",
+        "COMP 451-B"
+      ],
+      "credits": 15.0,
+      "target": 15,
+      "options": 3,
+      "rebuilds": 0,
+      "review_ok": true,
+      "files": {
+        "markdown": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p07_cloud_with_summer/20261204-120750_2027SP.md",
+        "json": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p07_cloud_with_summer/20261204-120750_2027SP.json",
+        "summary": "saved 20261204-120750_2027SP.md and .json"
+      },
+      "invented_codes_flagged": 0,
+      "reply": "Here's your plan for Spring 2027 (15 credit hours, no clashes): COMP 497A Senior Project I (sec A), COMP 301 Operating Systems (sec A), COMP 401 Professional Ethics in Computing (sec A), COMP 420 Theory of Automata (sec A), COMP 451 Compiler Construction (sec B). I also made 2 backup plan(s). \n\nThis 15-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 497A, COMP 301, COMP 401, COMP 420, COMP 451 are required for graduation. COMP 301 matches your interest in Systems & Cloud. You can finish in 8 semesters at 15 credit hours per semester plus 6 in summers",
+      "checks": {
+        "goal_interests": true,
+        "goal_credits": true,
+        "goal_summer": true,
+        "route": true,
+        "needs_choice": true,
+        "plan_valid": true,
+        "has_plan": true,
+        "credit_target": true,
+        "interest_course_in_some_option": true
+      },
+      "errors": []
+    },
+    {
+      "id": "P08_final_semester",
+      "message": "This is my last semester. What courses do I need to take to graduate?",
+      "steps": [
+        "load_memory",
+        "understand_goal",
+        "read_transcript",
+        "search_catalog",
+        "check_eligibility",
+        "build_timetable",
+        "review",
+        "explain:rules",
+        "save_plan",
+        "save_memory"
+      ],
+      "goal": {
+        "interests": [],
+        "credits_per_semester": null,
+        "target_semesters": null,
+        "use_summer": null,
+        "wants_plan": true,
+        "source": "rules"
+      },
+      "seconds": 0.15,
+      "tool_calls": 7,
+      "tools": [
+        "Interest & Goal Extractor",
+        "Transcript Reader",
+        "Course Catalog Search",
+        "Eligibility Checker",
+        "Timetable Builder",
+        "Plan Reviewer",
+        "File Saver"
+      ],
+      "tool_log": [
+        "[Tool Called]: Interest & Goal Extractor \u2014 interests=-, credits=None, target=None, wants_plan=True [rules] (0.0s)",
+        "[Tool Called]: Transcript Reader \u2014 35 completed, 0 in progress, 0 registered, CGPA 3.43 (0.0s)",
+        "[Tool Called]: Course Catalog Search \u2014 77 sections offered in 2027SP; 37 courses in all departments (0.0s)",
+        "[Tool Called]: Eligibility Checker \u2014 8 eligible, 0 blocked, credit target 14, on track (0.0s)",
+        "[Tool Called]: Timetable Builder \u2014 3 option(s): 12 cr, 12 cr, 12 cr (0.0s)",
+        "[Tool Called]: Plan Reviewer \u2014 all options pass (0.0s)",
+        "[Tool Called]: File Saver \u2014 saved 20261204-120750_2027SP.md and .json (0.09s)"
+      ],
+      "explanation": "This 12-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 497B is required for graduation. You can finish in 8 semesters at 15 credit hours per semester.",
+      "option1": [
+        "COMP 497B-A",
+        "CSCS 480-B",
+        "CSCS 460-A",
+        "CSCS 470-A"
+      ],
+      "credits": 12.0,
+      "target": 14,
+      "options": 3,
+      "rebuilds": 0,
+      "review_ok": true,
+      "files": {
+        "markdown": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p08_final_semester/20261204-120750_2027SP.md",
+        "json": "/mnt/attach/outputs/fccu_catalog_scraper/experiments/results/agent_runs/p08_final_semester/20261204-120750_2027SP.json",
+        "summary": "saved 20261204-120750_2027SP.md and .json"
+      },
+      "invented_codes_flagged": 0,
+      "reply": "Here's your plan for Spring 2027 (12 credit hours, no clashes): COMP 497B Senior Project II (sec A), CSCS 480 Cloud Computing (sec B), CSCS 460 Deep Learning (sec A), CSCS 470 Data Mining and Analytics (sec A). I also made 2 backup plan(s). \n\nThis 12-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 497B is required for graduation. You can finish in 8 semesters at 15 credit hours per semester.",
+      "checks": {
+        "goal_interests": true,
+        "route": true,
+        "needs_choice": true,
+        "plan_valid": true,
+        "has_plan": true,
+        "credit_target": true,
+        "includes_COMP 497B": true
+      },
+      "errors": []
+    },
+    {
+      "id": "P09_chat_only",
+      "message": "Is a CGPA of 3.2 good enough for a master's abroad?",
+      "steps": [
+        "load_memory",
+        "understand_goal",
+        "chat",
+        "save_memory"
+      ],
+      "goal": {
+        "interests": [],
+        "credits_per_semester": null,
+        "target_semesters": null,
+        "use_summer": null,
+        "wants_plan": false,
+        "source": "rules"
+      },
+      "seconds": 0.03,
+      "tool_calls": 1,
+      "tools": [
+        "Interest & Goal Extractor"
+      ],
+      "tool_log": [
+        "[Tool Called]: Interest & Goal Extractor \u2014 interests=-, credits=None, target=None, wants_plan=False [rules] (0.0s)"
+      ],
+      "explanation": "",
+      "invented_codes_flagged": 0,
+      "reply": "(The AI model isn't answering: RuntimeError.) Hi p09_chat_only! I've looked at your record: your CGPA is 3.39 (major 3.47), and you have 13 required course(s) left. What's your plan after graduation \u2014 a job (which field?), a master's, or something else? To get a timetable, choose a term and ask me for a plan.",
+      "checks": {
+        "route": true,
+        "needs_choice": true
+      },
+      "errors": []
+    },
+    {
+      "id": "P10_business_light_load",
+      "message": "I want to start my own business after graduation; give me a light schedule of 9 credits next semester.",
+      "steps": [
+        "load_memory",
+        "understand_goal",
+        "read_transcript",
+        "search_catalog",
+        "check_eligibility",
+        "save_memory"
+      ],
+      "goal": {
+        "interests": [
+          "Business & Entrepreneurship"
+        ],
+        "credits_per_semester": 9,
+        "target_semesters": null,
+        "use_summer": null,
+        "wants_plan": true,
+        "source": "rules"
+      },
+      "seconds": 0.03,
+      "tool_calls": 4,
+      "tools": [
+        "Interest & Goal Extractor",
+        "Transcript Reader",
+        "Course Catalog Search",
+        "Eligibility Checker"
+      ],
+      "tool_log": [
+        "[Tool Called]: Interest & Goal Extractor \u2014 interests=['Business & Entrepreneurship'], credits=9, target=None, wants_plan=True [rules] (0.0s)",
+        "[Tool Called]: Transcript Reader \u2014 30 completed, 0 in progress, 0 registered, CGPA 3.44 (0.0s)",
+        "[Tool Called]: Course Catalog Search \u2014 77 sections offered in 2027SP; 37 courses in all departments (0.0s)",
+        "[Tool Called]: Eligibility Checker \u2014 12 eligible, 1 blocked, credit target 9, behind schedule (0.0s)"
+      ],
+      "explanation": "",
+      "invented_codes_flagged": 0,
+      "reply": "At 9 credit hours you cannot finish in 8 semesters (29 credits left, room for 18). You can: take 15 credit hours per semester; or add 2 semester(s) and finish in semester 10. Tell me which you prefer (or choose it in the app) and I'll build the plan.",
+      "checks": {
+        "goal_interests": true,
+        "goal_credits": true,
+        "route": true,
+        "needs_choice": true
+      },
+      "errors": []
+    }
+  ]
+}

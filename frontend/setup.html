@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup · FCCU Course Advisor</title>
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .req { border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; margin-bottom:10px; }
+  .req input.g { font-weight:600; width:260px; }
+  .req textarea { width:100%; min-height:48px; margin-top:8px; resize:vertical; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:6px 0 18px; }
+  .grid4 label { font-size:13px; font-weight:600; color:var(--ink); } .grid4 input { width:100%; margin-top:5px; }
+  tr.flag td { background:var(--amberbg); }
+  .fl { font-size:12px; color:var(--amber); margin-top:3px; }
+  .pastebox { width:100%; height:120px; font-family:ui-monospace,Consolas,monospace; font-size:13px; }
+  .steps-inline { margin:0 0 12px; padding-left:20px; color:var(--ink); } .steps-inline li { margin:3px 0; }
+  .pick { border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-top:16px; background:var(--paper); }
+  .picklist { max-height:300px; overflow:auto; background:var(--white); border:1px solid var(--line); border-radius:8px; }
+  .pi { display:flex; align-items:center; gap:12px; padding:8px 12px; border-bottom:1px solid var(--line); }
+  .pi:last-child { border-bottom:none; } .pi b { width:96px; color:var(--ink); } .pi span { flex:1; }
+  .pi .added { color:var(--green); font-weight:600; font-size:13px; }
+
+  .section-head { display:flex; align-items:baseline; gap:12px; margin-bottom:14px; }
+  .section-head p { margin:0; color:var(--muted); }
+  .actions { display:flex; gap:10px; align-items:center; margin-top:16px; flex-wrap:wrap; }
+  @media (max-width:860px) { .grid4 { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="pagehead"><h2>Set up your advisor</h2><p>Three steps. Everything you confirm is saved to your account only.</p></div>
+  <div class="layout">
+  <div class="steps">
+    <div class="step" id="s1" onclick="show(1)" tabindex="0"><b>Your courses</b><span>What you have taken</span></div>
+    <div class="step" id="s2" onclick="show(2)" tabindex="0"><b>Department and catalog</b><span>Your degree audit</span></div>
+    <div class="step" id="s3" onclick="show(3)" tabindex="0"><b>Your plan settings</b><span>Credit hours and graduation</span></div>
+  </div>
+  <div>
+  <!-- STEP 1 -->
+  <section id="p1" class="card" style="display:none">
+    <h2>Your courses</h2>
+    <p class="muted" style="margin:0 0 12px">The quickest way: copy your transcript from the portal and paste it here.</p>
+    <ol class="steps-inline">
+      <li>On the portal, open your <b>Unofficial Transcript</b> page.</li>
+      <li>Press <b>Ctrl+A</b>, then <b>Ctrl+C</b>.</li>
+      <li>Click in the box below and press <b>Ctrl+V</b>, then <b>Read transcript</b>.</li>
+    </ol>
+    <textarea id="paste" class="pastebox" placeholder="Paste your transcript page here (Ctrl+V)…"></textarea>
+    <div class="actions" style="margin-top:10px"><button class="primary" id="pasteRead">Read transcript</button>
+      <span class="muted">Only the course table is read. Your name, address and contact details are ignored and not saved.</span></div>
+    <div id="pasteMsg" style="margin-top:12px"></div>
+    <p class="muted" style="margin:18px 0 0">Or add courses one by one from the list below.</p>
+    <div id="trSaved"></div>
+    <div id="trMsg"></div>
+    <div id="picker" class="pick">
+      <div class="row"><b style="color:var(--ink)">Find your courses</b><span class="spacer"></span>
+        <label class="muted" id="mineWrap" hidden><input type="checkbox" id="mineOnly"> Only my catalog's courses</label></div>
+      <div class="row" style="margin:10px 0">
+        <input id="pickQ" placeholder="Search by code or title, e.g. COMP 102 or Calculus" style="flex:1;min-width:240px">
+        <select id="pickDept"><option value="">All departments</option></select></div>
+      <div id="pickList" class="picklist"></div>
+      <div class="muted" style="margin-top:8px">Can't find a course? <button class="link" onclick="addRow('')">Add it by hand</button></div>
+    </div>
+    <datalist id="termList"></datalist>
+    <div id="trReview"></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="p2" class="card" style="display:none">
+    <h2>Choose your department and catalog</h2>
+    <p class="muted" style="margin:0 0 16px">From the Degree Audit Checklists on fccollege.edu.pk. Pick the catalog year you were admitted under.</p>
+    <div class="row">
+      <select id="dept" style="min-width:260px"><option>Loading departments…</option></select>
+      <select id="cat" style="min-width:320px"></select>
+      <button class="primary" id="catGo">Use this catalog</button>
+      <a id="catPdf" target="_blank" class="muted">Open the PDF</a>
+    </div>
+    <div id="catMsg" style="margin-top:12px"></div>
+    <div id="catReview"></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="p3" class="card" style="display:none">
+    <h2>Your plan settings</h2>
+    <div id="qMsg"></div>
+    <div id="qBox"></div>
+  </section>
+  </div>
+  </div>
+</main>
+<script src="js/app.js"></script>
+<script>
+let ME, TR_DRAFT = null, CATS = [], CAT = null;
+const GRADES = ["A","A-","B+","B","B-","C+","C","C-","D+","D","F","W","WF","I","IP","REG","P"];
+
+header("setup.html").then(d => { ME = d; refreshSteps(); show(!d.setup.transcript ? 1 : !d.setup.catalog ? 2 : 3); });
+
+async function refreshSteps() {
+  ME = await api("/api/me"); const s = ME.setup;
+  $("s1").classList.toggle("done", s.transcript); $("s2").classList.toggle("done", s.catalog); $("s3").classList.toggle("done", s.answers);
+  $("s2").querySelector("span").textContent = s.catalog_title || "Your degree audit checklist";
+}
+function show(n) {
+  [1,2,3].forEach(i => { $("p"+i).style.display = i === n ? "" : "none"; $("s"+i).classList.toggle("on", i === n); });
+  if (n === 1) loadTranscript(); if (n === 2) loadCatalogs(); if (n === 3) loadQuestions();
+}
+
+/* ---------------- step 1: transcript ---------------- */
+async function loadTranscript() {
+  const d = await api("/api/transcript");
+  $("trSaved").innerHTML = d.transcript ? `<div class="msg ok">Saved: ${d.transcript.courses.length} courses
+    (${esc(d.transcript.uploaded_at)}). You can change them below.</div>` : "";
+  window._savedTr = d.transcript;
+  if (!TR_DRAFT) TR_DRAFT = d.transcript ? JSON.parse(JSON.stringify({ courses: d.transcript.courses })) : { courses: [] };
+  openPicker(); renderTr();
+}
+$("pasteRead").onclick = async () => {
+  const text = $("paste").value;
+  if (text.trim().length < 50) return fail($("pasteMsg"), "Paste the whole transcript page first (Ctrl+A, Ctrl+C on the portal, then Ctrl+V here).");
+  busy($("pasteMsg"), "Reading…");
+  try {
+    const d = (await api("/api/transcript/paste", { text })).draft;
+    $("paste").value = "";                       // don't keep personal details on the page
+    const notes = [];
+    if (d.in_progress_term) notes.push(`<b>${esc(d.in_progress_term)}</b> = in progress (you're taking it now)`);
+    if (d.registered_terms.length) notes.push(`<b>${esc(d.registered_terms.join(", "))}</b> = already registered for next term`);
+    $("pasteMsg").innerHTML = d.courses.length ? `<div class="msg ${d.totals_match === false ? "warn" : "ok"}">Read ${d.courses.length} courses.
+      ${d.totals_match ? `They add up exactly to your transcript's totals: ${d.printed_totals.attempted} credits, ${d.printed_totals.quality_points} quality points.` : ""}
+      ${notes.length ? "<br>" + notes.join(" · ") : ""}</div>` : "";
+    TR_DRAFT = { courses: d.courses, warnings: d.warnings };
+    renderTr(); if (COURSES) drawPick();
+    $("trReview").scrollIntoView({ behavior: "smooth" });
+  } catch (e) { fail($("pasteMsg"), e); }
+};
+/* searchable course list (live portal courses + your catalog's courses) */
+let COURSES = null;
+async function openPicker() {
+  $("picker").hidden = false;
+  if (!COURSES) {
+    $("pickList").innerHTML = `<div class="pi"><span><span class="spin"></span>Loading the course list from the portal…</span></div>`;
+    try {
+      COURSES = (await api("/api/courses")).courses;
+      const depts = [...new Set(COURSES.map(c => c.code.split(" ")[0]))].sort();
+      $("pickDept").innerHTML = `<option value="">All departments</option>` + depts.map(d => `<option>${d}</option>`).join("");
+      if (COURSES.some(c => c.mine)) { $("mineWrap").hidden = false; $("mineOnly").checked = true; }
+    } catch (e) { COURSES = []; fail($("pickList"), e); return; }
+  }
+  drawPick();
+}
+function drawPick() {
+  const q = $("pickQ").value.trim().toLowerCase(), dep = $("pickDept").value, mine = $("mineOnly").checked;
+  const have = new Set((TR_DRAFT?.courses || []).map(r => r.code));
+  const list = COURSES.filter(c => (!dep || c.code.startsWith(dep + " ")) && (!mine || c.mine) &&
+    (!q || c.code.toLowerCase().includes(q) || c.code.replace(" ", "").toLowerCase().includes(q) || (c.title || "").toLowerCase().includes(q))).slice(0, 80);
+  $("pickList").innerHTML = list.length ? list.map(c => `<div class="pi"><b>${esc(c.code)}</b><span>${esc(c.title || "")}</span>
+      <span class="muted" style="flex:0">${c.credits ?? ""}${c.credits ? "&nbsp;cr" : ""}</span>
+      ${have.has(c.code) ? `<span class="added">Added</span>` : `<button onclick="pickAdd('${esc(c.code)}')">Add</button>`}</div>`).join("")
+    : `<div class="pi"><span class="muted">No matching course. Use "Add it by hand" below.</span></div>`;
+}
+$("pickQ").oninput = drawPick; $("pickDept").onchange = drawPick; $("mineOnly").onchange = drawPick;
+function pickAdd(code) {
+  const c = COURSES.find(x => x.code === code);
+  TR_DRAFT.courses.push({ term: "", code, title: c.title || "", credits_attempted: c.credits ?? null, credits_earned: c.credits ?? null,
+                          grade: "", grade_points: null, flags: ["choose the term and grade"] });
+  renderTr(); drawPick();
+}
+
+const STATUS = { completed: ["Completed", "g"], failed: ["Failed", "r"], in_progress: ["In progress", ""], registered: ["Registered", ""], withdrawn: ["Withdrawn", "a"], unverified: ["Check", "a"] };
+function statusOf(r) {
+  const g = (r.grade || "").toUpperCase();
+  if (!g) return "unverified";
+  if (["F","WF","NC","U"].includes(g)) return "failed";
+  if (g === "W") return "withdrawn";
+  if (["IP","I","INC"].includes(g)) return "in_progress";
+  if (g === "REG") return "registered";
+  return (r.flags || []).some(f => !f.startsWith("repeated") && !f.startsWith("taken") && !f.startsWith("quality points not printed")) && r.status === "unverified" ? "unverified" : "completed";
+}
+function statusPill(r) { const [t, c] = STATUS[statusOf(r)]; return `<span class="pill ${c}">${t}</span>${r.repeated ? ` <span class="pill">Repeated</span>` : ""}`; }
+const GP = { "A":4, "A-":3.7, "B+":3.3, "B":3, "B-":2.7, "C+":2.3, "C":2, "C-":1.7, "D+":1.3, "D":1, "F":0, "WF":0 };
+function setGrade(i, g) { const r = TR_DRAFT.courses[i]; r.grade = g; r.grade_points = g in GP ? GP[g] : null; r.quality_points = null; r.status = null; clearFlag(i); renderTr(); }
+function clearFlag(i) { const r = TR_DRAFT.courses[i]; r.flags = (r.flags || []).filter(f => f.startsWith("repeated") || f.startsWith("in progress") || f.startsWith("registered")); if (r.status === "unverified") r.status = null; }
+function termOptions() {
+  const y = new Date().getFullYear(), out = [];
+  for (let k = y; k >= y - 6; k--) out.push(`Fall ${k}`, `Summer ${k}`, `Spring ${k}`);
+  $("termList").innerHTML = out.map(t => `<option value="${t}">`).join("");
+}
+termOptions();
+function renderTr() {
+  const d = TR_DRAFT, w = (d.warnings || []).map(x => `<li>${esc(x)}</li>`).join("");
+  if (!d.courses.length) { $("trReview").innerHTML = w ? `<div class="msg warn" style="margin-top:16px"><ul style="margin:0">${w}</ul></div>` : ""; return; }
+  $("trReview").innerHTML = `
+    <h3 style="margin:24px 0 4px">Review your academic record</h3>
+    <p class="muted" style="margin:0 0 10px">Check every row against your transcript. Highlighted rows still need a semester or grade. Nothing is saved until you press Save.</p>
+    ${w ? `<div class="msg warn"><ul style="margin:0">${w}</ul></div>` : ""}
+    <table class="t"><thead><tr><th style="width:130px">Term</th><th style="width:110px">Code</th><th>Title</th><th style="width:80px">Credits</th><th style="width:90px">Grade</th><th style="width:70px">Points</th><th style="width:110px">Status</th><th style="width:40px"></th></tr></thead>
+    <tbody>${d.courses.map((r, i) => { const need = !r.grade || r.credits_attempted == null ? ["check"] : [];
+      return `<tr class="${need.length ? "flag" : ""}">
+      <td><input list="termList" value="${esc(r.term)}" oninput="TR_DRAFT.courses[${i}].term=this.value;clearFlag(${i})" placeholder="e.g. Fall 2024"></td>
+      <td><input value="${esc(r.code)}" onchange="TR_DRAFT.courses[${i}].code=this.value.toUpperCase()"></td>
+      <td><input value="${esc(r.title)}" onchange="TR_DRAFT.courses[${i}].title=this.value">${(r.flags || []).length ? `<div class="fl">${esc(r.flags.join(" · "))}</div>` : ""}</td>
+      <td><input type="number" step="0.5" min="0" max="6" value="${r.credits_attempted ?? ""}" onchange="TR_DRAFT.courses[${i}].credits_attempted=TR_DRAFT.courses[${i}].credits_earned=+this.value;TR_DRAFT.courses[${i}].quality_points=null;clearFlag(${i});renderTr()"></td>
+      <td><select onchange="setGrade(${i}, this.value)"><option value="">–</option>${GRADES.map(g => `<option ${g === r.grade ? "selected" : ""}>${g}</option>`).join("")}</select></td>
+      <td class="muted">${r.quality_points ?? (r.grade_points != null && r.credits_attempted ? +(r.grade_points * r.credits_attempted).toFixed(2) : "–")}</td>
+      <td>${statusPill(r)}</td>
+      <td><button title="Remove" aria-label="Remove ${esc(r.code)}" onclick="TR_DRAFT.courses.splice(${i},1);renderTr();if(COURSES)drawPick()">✕</button></td></tr>`; }).join("")}</tbody></table>
+    <div class="actions"><button onclick="addRow('')">Add a course by hand</button>
+      <span class="spacer"></span><span class="muted">${d.courses.length} courses</span><button class="primary" onclick="saveTr()">Save courses</button></div>
+    <div id="trSaveMsg" style="margin-top:10px"></div>`;
+}
+function addRow(code) { if (!TR_DRAFT) TR_DRAFT = { courses: [] }; TR_DRAFT.courses.push({ term:"", code, title:"", credits_attempted:null, credits_earned:null, grade:"", grade_points:null, flags:["fill in all fields"] }); TR_DRAFT.missing_from_table = (TR_DRAFT.missing_from_table || []).filter(c => c !== code); renderTr(); }
+async function saveTr() {
+  try {
+    await api("/api/transcript/confirm", { data: TR_DRAFT });
+    TR_DRAFT = null; $("trReview").innerHTML = ""; await refreshSteps(); show(2);
+  } catch (e) { fail($("trSaveMsg"), e); }
+}
+
+/* ---------------- step 2: department + catalog ---------------- */
+async function loadCatalogs() {
+  if (!CATS.length) {
+    try { CATS = (await api("/api/catalogs")).departments; }
+    catch (e) { return fail($("catMsg"), e); }
+    $("dept").innerHTML = `<option value="">Select department…</option>` + CATS.map((d, i) => `<option value="${i}">${esc(d.department)}</option>`).join("");
+  }
+  const mine = (await api("/api/catalog")).catalog;
+  if (mine) {
+    const di = CATS.findIndex(d => d.catalogs.some(c => c.url === mine.url));
+    if (di >= 0) { $("dept").value = di; fillCats(); $("cat").value = mine.url; $("catPdf").href = mine.url; }
+    if (mine.confirmed) $("catMsg").innerHTML = `<div class="msg ok">Your catalog: <b>${esc(mine.title)}</b> — ${mine.data.total_credits} credits.
+      <button class="link" onclick="reviewCat()">View requirements</button></div>`;
+    CAT = mine; if (!mine.confirmed) renderCat();
+  }
+}
+function fillCats() {
+  const d = CATS[$("dept").value];
+  $("cat").innerHTML = d ? d.catalogs.map(c => `<option value="${esc(c.url)}">${esc(c.title)}</option>`).join("") : "";
+  $("catPdf").href = $("cat").value || "#";
+}
+$("dept").onchange = fillCats; $("cat").onchange = () => $("catPdf").href = $("cat").value;
+$("catGo").onclick = async () => {
+  const d = CATS[$("dept").value]; if (!d) return alert("Select your department.");
+  const c = d.catalogs.find(x => x.url === $("cat").value);
+  busy($("catMsg"), "Reading the degree audit. The first time a catalog is used this takes a minute or two.");
+  $("catReview").innerHTML = "";
+  try {
+    const r = await api("/api/catalog/select", { ...c, department: d.department });
+    CAT = r.catalog;
+    if (r.reused) { $("catMsg").innerHTML = `<div class="msg ok">This catalog was already read and confirmed — saved to your account.</div>`; await refreshSteps(); show(3); }
+    else { $("catMsg").innerHTML = ""; renderCat(); }
+  } catch (e) { fail($("catMsg"), e); }
+};
+function reviewCat() { renderCat(true); }
+const TYPE_LABEL = { all_of: "All of these", one_of: "One of these", n_from_depts: "N courses from subjects", credits_from: "Credits from subjects" };
+function renderCat(readOnly) {
+  const a = CAT.data, w = (a.warnings || []).map(x => `<li>${esc(x)}</li>`).join("");
+  const dis = readOnly ? "disabled" : "";
+  $("catReview").innerHTML = `
+    ${readOnly ? "" : `<div class="msg info">Compare this with the <a href="${esc(CAT.url)}" target="_blank">original PDF</a> and correct anything that's off. Your copy is saved to your account only.</div>`}
+    ${w ? `<div class="msg warn"><ul style="margin:0">${w}</ul></div>` : ""}
+    <div class="grid4">
+      <label>Total credits<input ${dis} type="number" value="${a.total_credits ?? ""}" onchange="CAT.data.total_credits=+this.value"></label>
+      <label>Minimum CGPA<input ${dis} type="number" step="0.1" value="${a.min_cgpa ?? ""}" onchange="CAT.data.min_cgpa=+this.value"></label>
+      <label>Minimum major CGPA<input ${dis} type="number" step="0.1" value="${a.min_major_cgpa ?? ""}" onchange="CAT.data.min_major_cgpa=+this.value"></label>
+      <label>300/400-level courses needed<input ${dis} type="number" value="${a.min_upper_level_courses ?? ""}" onchange="CAT.data.min_upper_level_courses=+this.value"></label>
+    </div>
+    ${a.deficiency ? `<div class="msg warn">Students with a ${esc(a.deficiency.note.toLowerCase())} also take ${esc(a.deficiency.courses.join(" and "))}. You'll be asked about this in plan settings.</div>` : ""}
+    ${a.requirements.map((r, i) => `<div class="req"><div class="row">
+        <input class="g" ${dis} value="${esc(r.group)}" onchange="CAT.data.requirements[${i}].group=this.value">
+        <span class="pill">${TYPE_LABEL[r.type]}</span>
+        ${r.type === "n_from_depts" ? `count <input ${dis} type="number" style="width:60px" value="${r.count}" onchange="CAT.data.requirements[${i}].count=+this.value">` : ""}
+        ${r.type === "credits_from" ? `credits <input ${dis} type="number" style="width:60px" value="${r.credits}" onchange="CAT.data.requirements[${i}].credits=+this.value">` : ""}
+        ${r.note ? `<span class="muted">${esc(r.note)}</span>` : ""}
+        <span class="spacer"></span>${readOnly ? "" : `<button onclick="CAT.data.requirements.splice(${i},1);renderCat()">Remove</button>`}</div>
+      <textarea ${dis} onchange="setList(${i}, this.value)">${esc((r.courses || r.depts || []).join(", "))}</textarea></div>`).join("")}
+    ${readOnly ? "" : `<div class="actions"><select id="newType">${Object.entries(TYPE_LABEL).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
+      <button onclick="CAT.data.requirements.push({group:'New group',type:$('newType').value,courses:[],depts:[],count:1,credits:3,note:''});renderCat()">Add requirement</button>
+      <span class="spacer"></span><button class="primary" onclick="saveCat()">Save catalog</button></div>`}
+    <div id="catSaveMsg" style="margin-top:10px"></div>`;
+}
+function setList(i, v) {
+  const r = CAT.data.requirements[i], items = v.split(/[,\n]+/).map(s => s.trim().toUpperCase()).filter(Boolean);
+  if (r.type === "all_of" || r.type === "one_of") r.courses = items; else r.depts = items;
+}
+async function saveCat() {
+  try { await api("/api/catalog/confirm", { catalog_id: CAT.catalog_id, data: CAT.data }); await refreshSteps(); show(3); }
+  catch (e) { fail($("catSaveMsg"), e); }
+}
+
+/* ---------------- step 3: questions (MCQ) ---------------- */
+let Q = null, TERMS = [];
+async function loadQuestions() {
+  busy($("qMsg"), "Loading…");
+  try {
+    if (!TERMS.length) TERMS = (await api("/api/terms")).terms.filter(t => !/^TEST/i.test(t[0]));
+    Q = await api("/api/questions"); $("qMsg").innerHTML = ""; renderQ();
+  } catch (e) { fail($("qMsg"), e); }
+}
+function mcq(name, title, help, options, value) {
+  return `<div class="q"><h3>${title}</h3>${help ? `<p>${help}</p>` : ""}<div class="opts">${options.map(([v, l]) =>
+    `<label><input type="radio" name="${name}" value="${v}" ${String(v) === String(value) ? "checked" : ""}>${l}</label>`).join("")}</div></div>`;
+}
+function renderQ() {
+  const a = Q.answers, s = Q.suggested, ds = Q.deficiency, nm = Q.normal_max;
+  const regTerms = TERMS.filter(t => !/SU$/.test(t[0])).slice(0, 4);
+  const term = a.term || (Q.plan_from_term && regTerms.some(t => t[0] === Q.plan_from_term) ? Q.plan_from_term : (regTerms[0] || [""])[0]);
+  const credits = [12, 15, 17, 18, 19].filter((v, i, x) => x.indexOf(v) === i);
+  let html = `<p class="muted" style="margin:0 0 4px">You have <b id="credLeft">${Q.credits_left}</b> credits left, with ${Q.semesters_done} semester(s) on your transcript.</p>`;
+  const bgGuess = a.background || (ds.status === "detected" ? "medical" : "");
+  html += mcq("background", "1. What was your Intermediate / A-Level background?",
+    ds.courses.length ? `Medical (pre-medical) or no Math students must also take ${esc(ds.courses.join(" & "))}.` +
+      (ds.status === "detected" ? ` Your transcript shows ${esc(ds.found.join(", "))}.` : "") : "",
+    [["computer", "Computer / Math (ICS, FSc Pre-Engineering, A-Level Math)"], ["medical", "Medical (pre-medical) / no Math"]], bgGuess);
+  const cat = Q.catalog_total, totalVal = a.total_credits || cat;
+  const sameTotal = !cat || +totalVal === +cat;
+  html += `<div class="q"><h3>2. Your audit catalog says <b>${cat ?? "—"}</b> credit hours to graduate. Is that right?</h3>
+    <p>Read from the top of your audit catalog ("${cat ?? "—"} earned credits").${Q.deficiency_courses.length ? ` Medical students keep the same total — they just add ${esc(Q.deficiency_courses.join(" and "))} to their subjects.` : ""}</p>
+    <div class="opts"><label><input type="radio" name="total_ok" value="yes" ${cat && sameTotal ? "checked" : ""}>Yes, ${cat ?? "—"} credit hours</label>
+    <label><input type="radio" name="total_ok" value="no" ${!cat || !sameTotal ? "checked" : ""}>No, mine is different:</label>
+    <input id="totalOther" type="number" style="width:90px" value="${sameTotal ? "" : totalVal}" placeholder="e.g. 136"></div></div>`;
+  if (Q.urdu_courses.length) {
+    html += `<div class="q"><h3>2b. Is Urdu (${esc(Q.urdu_courses.join(", "))}) included in your degree?</h3>
+      <p>Some students are exempt from Urdu and take another humanities course instead.</p>
+      <div class="opts"><label><input type="radio" name="urdu_included" value="yes" ${a.urdu_included !== "no" ? "checked" : ""}>Yes, I take Urdu</label>
+      <label><input type="radio" name="urdu_included" value="no" ${a.urdu_included === "no" ? "checked" : ""}>No, I'm exempt</label></div>
+      <div id="urduBox" style="margin-top:10px">Which humanities course replaces it? <input id="urduRep" style="width:120px" placeholder="e.g. PHIL 101" value="${esc(a.urdu_replacement || "")}"></div></div>`;
+  }
+  html += mcq("credits", "3. How many credit hours per semester?", `Usual full load for your department: ${nm} credit hours.`,
+    credits.map(v => [v, v + (v === nm ? " (usual)" : "")]), a.credits ?? s.credits);
+  html += mcq("term", "4. Which semester are you planning?", Q.registered_terms.length
+    ? `You're already registered for ${esc(Q.registered_terms.join(", "))}, so plan the semester after it.` : "Terms published on the portal.",
+    regTerms.map(t => [t[0], esc(t[1])]), term);
+  html += mcq("current_semester", "5. Which semester number will that be for you?", `Your transcript shows ${Q.semesters_done} semester(s) completed.`,
+    [1,2,3,4,5,6,7,8,9,10].map(v => [v, "Semester " + v]), a.current_semester ?? s.current_semester);
+  html += mcq("target_semesters", "6. In how many semesters do you want to graduate?", "Students normally graduate in 8 semesters.",
+    [7,8,9,10].map(v => [v, v + " semesters" + (v === 8 ? " (normal)" : "")]), a.target_semesters ?? 8);
+  html += mcq("use_summer", "7. Do you want to use summer semesters?", "Summer lets you take 6 or 7 credit hours.", [["yes","Yes, use summer"],["no","No summer"]], a.use_summer ?? "no");
+  html += `<div id="sumBox">${mcq("summer_credits", "7b. How many credit hours in each summer?", "", [[6,"6 credit hours"],[7,"7 credit hours"]], a.summer_credits ?? 6)}</div>`;
+  const INT = ["AI & Data Science","Software Engineering","Cybersecurity & Networks","Web & Mobile","Systems & Cloud","Theory & Research","Business & Entrepreneurship"];
+  html += `<div class="q"><h3>8. Which careers interest you?</h3><p>Pick any. Used to choose your electives and explain your plan.</p>
+    <div class="opts">${INT.map(x => `<label><input type="checkbox" name="interests" value="${x}" ${(a.interests || []).includes(x) ? "checked" : ""}>${x}</label>`).join("")}</div></div>`;
+  const E = Q.electives || { courses: [] }, mine = a.electives || [];
+  html += `<div class="q" id="elBox"><h3>9. Which electives do you want to take?</h3>
+    <p>${E.credits ? `Your degree needs ${E.credits} credit hours of electives (${esc(E.depts.join(", "))}). ` : ""}Pick the ones you'd like — your plans will put them first when they're offered. You can change this any time before 7th semester.</p>
+    ${E.courses.length ? `<input id="elFind" placeholder="Search electives…" style="width:260px;margin-bottom:8px">
+    <div class="opts" id="elList" style="max-height:260px;overflow:auto">${E.courses.map(c => `<label data-t="${esc((c.code + " " + c.title).toLowerCase())}"><input type="checkbox" name="electives" value="${esc(c.code)}" ${mine.includes(c.code) ? "checked" : ""}>${esc(c.code)} — ${esc(c.title)}${c.credits ? ` (${c.credits} cr)` : ""}</label>`).join("")}</div>`
+    : `<p class="muted">The elective list couldn't be loaded from the portal right now — try again later.</p>`}</div>`;
+  html += `<div class="actions"><button class="primary" onclick="saveQ()">Save settings</button></div><div id="feas" style="margin-top:18px"></div>`;
+  $("qBox").innerHTML = html;
+  const toggle = () => $("sumBox").style.display = document.querySelector("[name=use_summer]:checked")?.value === "yes" ? "" : "none";
+  document.querySelectorAll("[name=use_summer]").forEach(r => r.onchange = toggle); toggle();
+  const uT = () => { if ($("urduBox")) $("urduBox").style.display = val("urdu_included") === "no" ? "" : "none"; };
+  document.querySelectorAll("[name=urdu_included]").forEach(r => r.onchange = uT); uT();
+  const eT = () => $("elBox").style.display = +(val("current_semester") || 1) <= 6 ? "" : "none";
+  document.querySelectorAll("[name=current_semester]").forEach(r => r.onchange = eT); eT();
+  if ($("elFind")) $("elFind").oninput = e => { const q = e.target.value.toLowerCase();
+    document.querySelectorAll("#elList label").forEach(l => l.style.display = l.dataset.t.includes(q) ? "" : "none"); };
+  if (Q.feasibility) renderFeas(Q.feasibility);
+}
+const val = n => document.querySelector(`[name=${n}]:checked`)?.value;
+async function saveQ(extra = {}) {
+  const b = { term: val("term"), credits: +val("credits"), current_semester: +val("current_semester"), target_semesters: +val("target_semesters"),
+              use_summer: val("use_summer"), summer_credits: +(val("summer_credits") || 6), ...extra };
+  if (!val("background")) return alert("Please answer question 1 (Medical or Computer background).");
+  b.background = val("background");
+  const tc = val("total_ok") === "yes" ? +Q.catalog_total : +$("totalOther").value;
+  if (!tc || tc < 100 || tc > 170) return alert("Please give the total credit hours for your degree (question 2).");
+  b.total_credits = tc;
+  b.interests = [...document.querySelectorAll("[name=interests]:checked")].map(x => x.value);
+  if (Q.urdu_courses.length) {
+    b.urdu_included = val("urdu_included") || "yes";
+    if (b.urdu_included === "no") {
+      b.urdu_replacement = $("urduRep").value.trim().toUpperCase();
+      if (!/^[A-Z]{2,5}\s?\d{3}[A-Z]?$/.test(b.urdu_replacement)) return alert("Please type the course that replaces Urdu, like PHIL 101 (question 2b).");
+    }
+  }
+  if (b.current_semester <= 6) b.electives = [...document.querySelectorAll("[name=electives]:checked")].map(x => x.value);
+  try { Q = await api("/api/answers", b); await refreshSteps(); $("credLeft").textContent = Q.credits_left; renderFeas(Q.feasibility); }
+  catch (e) { fail($("feas"), e); }
+}
+function renderFeas(f) {
+  if (!f) return;
+  if (!f.danger) { $("feas").innerHTML = `<div class="msg ok">${esc(f.message)}</div><div class="actions"><a class="btn primary" href="plan.html">Plan next semester</a><a class="btn" href="progress.html">See remaining courses</a></div>`; return; }
+  const opts = [];
+  if (f.increase_to) opts.push(["increase", `Take ${f.increase_to} credit hours per semester (within the normal ${f.normal_max})`]);
+  if (f.overload_options.length) opts.push(["overload", `Credit overload — above ${f.normal_max} credit hours`]);
+  opts.push(["extra", `Add ${f.extra_semesters} extra semester(s) — graduate in ${f.extra_target}`]);
+  $("feas").innerHTML = `<div class="q danger"><h3>You're behind schedule</h3><p>${esc(f.message)}
+    You need about <b>${f.credits_needed}</b> credit hours per semester${f.summer_credits ? " (with summers)" : ""}.
+    ${!f.increase_to && !f.overload_options.length ? " That is above the overload limit, so an extra semester is needed." : ""}</p>
+    <div class="opts">${opts.map(([v, l]) => `<label><input type="radio" name="danger_choice" value="${v}" ${f.chosen === v ? "checked" : ""}>${l}</label>`).join("")}</div>
+    <div id="ovBox" style="margin-top:10px;display:none">${f.overload_options.length ? mcq("overload_credits", "How many credit hours with overload?", "Overload needs approval from your advisor / department.",
+      f.overload_options.map(v => [v, v + " credit hours"]), f.chosen === "overload" ? f.load : f.overload_options[0]) : ""}</div>
+    <div class="actions"><button class="primary" onclick="saveDanger()">Save choice</button></div></div>
+    ${f.chosen ? `<div class="msg ok">Plan: ${f.chosen === "extra" ? `graduate in ${f.final_target} semesters at ${f.load} credit hours` : `${f.load} credit hours per semester, graduate in ${f.final_target} semesters`}.</div>
+      <div class="actions"><a class="btn primary" href="plan.html">Plan next semester</a><a class="btn" href="progress.html">See remaining courses</a></div>` : ""}`;
+  const t = () => $("ovBox").style.display = val("danger_choice") === "overload" ? "" : "none";
+  document.querySelectorAll("[name=danger_choice]").forEach(r => r.onchange = t); t();
+}
+function saveDanger() {
+  const c = val("danger_choice"); if (!c) return alert("Choose one option.");
+  saveQ({ danger_choice: c, overload_credits: c === "overload" ? +(val("overload_credits") || 0) : null });
+}
+</script>
+</body>
+</html>

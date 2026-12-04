@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next semester · FCCU Course Advisor</title>
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .otabs { display:flex; gap:6px; border-bottom:1px solid var(--line); margin-top:6px; }
+  .otab { background:none; border:0; border-bottom:3px solid transparent; padding:10px 16px 9px; font-weight:600; color:var(--muted); cursor:pointer; border-radius:0; }
+  .otab small { display:block; font-weight:400; font-size:12px; color:var(--muted); }
+  .otab.on { color:var(--ink); border-bottom-color:var(--gold); }
+  .otab .ok { color:var(--green); margin-left:4px; }
+  .opt { background:var(--white); border:1px solid var(--line); border-top:0; border-radius:0 0 var(--radius) var(--radius); padding:20px 22px; }
+  .opt.chosen { box-shadow:inset 0 3px 0 var(--green); }
+  .ohead { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .ohead h3 { font-family:var(--serif); font-size:20px; margin:0; }
+  .obody { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:22px; align-items:start; }
+  @media (max-width:1000px) { .obody { grid-template-columns:1fr; } }
+  table.sched { width:100%; border-collapse:collapse; font-size:14px; }
+  table.sched th { text-align:left; font-size:12px; font-weight:600; color:var(--muted); padding:0 10px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  table.sched td { padding:11px 10px; border-bottom:1px solid #EEF0F3; vertical-align:top; }
+  table.sched td.n { text-align:center; white-space:nowrap; }
+  table.sched .code { font-weight:700; white-space:nowrap; }
+  table.sched .ttl { color:var(--ink2); }
+  table.sched .why { display:block; font-size:12px; color:var(--muted); margin-top:3px; }
+  table.sched .tm, table.sched td.nw { white-space:nowrap; }
+  table.sched .diff { font-size:11px; font-weight:600; color:var(--gold); margin-left:6px; }
+  .seats.low { color:var(--red); font-weight:600; }
+  .week { display:grid; grid-template-columns:34px repeat(6,1fr); font-size:10.5px; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .week div { border-bottom:1px solid #F0F2F5; border-left:1px solid #F0F2F5; min-height:11px; padding:0 3px; }
+  .week .h { background:var(--paper); color:var(--muted); font-weight:600; text-align:center; }
+  .week .c { background:#DCE3F0; color:var(--ink); font-weight:700; overflow:hidden; white-space:nowrap; }
+  .wk-cap { font-size:12px; color:var(--muted); margin:0 0 6px; }
+  .oacts { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; align-items:center; }
+  .sems { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; margin-top:14px; }
+  .sem { border:1px solid var(--line); border-radius:var(--radius); padding:16px; }
+  .sem h3 { font-family:var(--serif); font-size:18px; margin:0; }
+  .sem ul { margin:10px 0 0; padding:0; list-style:none; } .sem li { padding:6px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; font-size:14px; }
+  .sem.grad { border-color:var(--gold); background:var(--goldbg); }
+  .explain p { margin:10px 0 0; padding:12px 14px; background:var(--paper); border-radius:8px; font-size:14px; line-height:1.55; }
+  .controls { display:flex; gap:12px; align-items:end; flex-wrap:wrap; }
+  .controls label { font-size:13px; font-weight:600; color:var(--ink); display:flex; flex-direction:column; gap:5px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="pagehead"><h2>Next semester</h2><p>Three timetables built from what the portal is offering right now: your remaining courses only, open seats, no clashes.</p></div>
+  <div class="card">
+    <div class="controls">
+      <label>Term<select id="term"><option>Loading terms…</option></select></label>
+      <button class="primary" id="go">Build timetables</button>
+      <span class="spacer"></span><a href="setup.html" class="muted">Change plan settings</a>
+    </div>
+    <div id="summary" class="muted" style="margin-top:12px"></div>
+  </div>
+  <div id="msg"></div>
+  <div id="options"></div>
+  <div id="future"></div>
+</main>
+<script src="js/app.js"></script>
+<script>
+let PLAN = null, PLAN_ID = null, CHOSEN = null;
+const DAYS = { M: "Mon", T: "Tue", W: "Wed", R: "Thu", F: "Fri", S: "Sat" };
+const n0 = x => (+x % 1 ? (+x).toFixed(1) : +x);
+
+header("plan.html").then(init);
+api("/api/warm", {}).catch(() => {});          // start loading the AI model now, so "Explain" answers sooner
+async function init() {
+  try {
+    const [t, q, p] = await Promise.all([api("/api/terms"), api("/api/questions"), api("/api/plan")]);
+    const regular = t.terms.filter(x => !/^TEST/i.test(x[0])).slice(0, 6);
+    $("term").innerHTML = regular.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join("");
+    if (q.answers.term) $("term").value = q.answers.term;
+    if (q.registered_terms.length) $("msg").innerHTML = `<div class="msg info">You're already registered for <b>${esc(q.registered_terms.join(", "))}</b>
+      (those courses count as planned). Build timetables for the semester after it${q.plan_from_term ? ` (${esc(q.plan_from_term)})` : ""}.</div>`;
+    const a = q.answers, f = q.feasibility;
+    if (!a.credits) { $("msg").innerHTML = `<div class="msg warn">Finish your plan settings first. <a href="setup.html">Open plan settings</a></div>`; $("go").disabled = true; return; }
+    $("summary").innerHTML = `You have ${q.credits_left} credits left. Semester ${a.current_semester} of ${a.target_semesters}, ${a.credits} credit hours per semester, ` +
+      (a.use_summer === "yes" ? `${a.summer_credits} in summers.` : "no summers.") +
+      (f && f.danger ? (f.chosen ? ` <b>${f.chosen === "extra" ? "Graduating in " + f.final_target + " semesters." : "Taking " + f.load + " credit hours (" + f.chosen + ")."}</b>` : ` <b style="color:var(--red)">You're behind schedule. Choose overload or an extra semester in plan settings.</b>`) : "");
+    if (p.saved) { PLAN = p.saved.plan; PLAN_ID = p.saved.plan_id; CHOSEN = p.saved.chosen; $("term").value = p.saved.term; drawOptions(); if (p.saved.future) drawFuture(p.saved.future); }
+  } catch (e) { fail($("msg"), e); }
+}
+
+$("go").onclick = async () => {
+  busy($("msg"), "Checking every department's sections and prerequisites on the portal. This takes about a minute.");
+  $("options").innerHTML = $("future").innerHTML = "";
+  try {
+    const d = await api("/api/options", { term: $("term").value });
+    if (d.needs_choice) { $("msg").innerHTML = `<div class="msg err">${esc(d.feasibility.message)} Choose overload or an extra semester first. <a href="setup.html">Open plan settings</a></div>`; return; }
+    PLAN = d.plan; PLAN_ID = d.plan_id; CHOSEN = null; $("msg").innerHTML = ""; drawOptions();
+  } catch (e) { fail($("msg"), e); }
+};
+
+const days = m => (m.days || "").split("").map(d => DAYS[d] || d).join(", ");
+const hasTime = m => m.start && m.end && !/TBD/i.test(m.start);
+let OPT = 0, EXPL = {};
+function week(o) {
+  const toMin = t => { const [h, m] = t.split(":").map(Number); return (h < 7 ? h + 12 : h) * 60 + m; };
+  const slots = []; for (let h = 8; h < 18; h++) for (const m of [0, 30]) slots.push(h * 60 + m);
+  let html = `<div class="h"></div>` + Object.values(DAYS).map(d => `<div class="h">${d}</div>`).join("");
+  for (const s of slots) {
+    html += `<div class="h">${s % 60 ? "" : (s / 60 > 12 ? s / 60 - 12 : s / 60) + ":00"}</div>`;
+    for (const d of Object.keys(DAYS)) {
+      const hit = o.courses.find(c => c.meetings.some(m => (m.days || "").includes(d) && hasTime(m) && toMin(m.start) <= s && toMin(m.end) > s));
+      const first = hit && hit.meetings.some(m => (m.days || "").includes(d) && hasTime(m) && toMin(m.start) > s - 30);
+      html += hit ? `<div class="c" title="${esc(hit.code)}">${first ? esc(hit.code.split(" ")[1]) : ""}</div>` : "<div></div>";
+    }
+  }
+  return `<div class="week">${html}</div>`;
+}
+function drawOptions() {
+  const p = PLAN, f = p.feasibility;
+  const top = `<div class="row" style="margin:8px 0 14px"><h3 style="font-family:var(--serif);font-size:20px;margin:0">${esc(p.term_name)}</h3>
+    <span class="muted">Aiming for ${p.credit_target} credit hours</span></div>${p.message ? `<div class="msg warn">${esc(p.message)}</div>` : ""}`;
+  if (OPT >= p.options.length) OPT = 0;
+  const base = new Set((p.options[0]?.courses || []).map(c => c.code + c.section));
+  const campusDays = o => new Set(o.courses.flatMap(c => c.meetings.filter(hasTime).flatMap(m => (m.days || "").split("")))).size;
+  const tabs = p.options.map((o, i) => `<button class="otab ${i === OPT ? "on" : ""}" onclick="OPT=${i};drawOptions()">Option ${i + 1}${CHOSEN === i ? '<span class="ok">✓</span>' : ""}
+    <small>${n0(o.total_credits)} cr · ${campusDays(o)} days on campus</small></button>`).join("");
+  const o = p.options[OPT], i = OPT;
+  const rows = o ? o.courses.map(c => {
+    const ms = c.meetings.length ? c.meetings : [{}];
+    const timed = ms.filter(hasTime);
+    const dayTxt = timed.length ? timed.map(m => `<div>${esc(days(m))}</div>`).join("") : `<span class="muted">To be announced</span>`;
+    const tmTxt = timed.length ? timed.map(m => `<div class="tm">${esc(m.start)}–${esc(m.end)}</div>`).join("") : `<span class="muted">—</span>`;
+    const room = [...new Set(timed.map(m => m.room).filter(Boolean))].join(", ");
+    const seats = c.available ?? "";
+    return `<tr><td><span class="code">${esc(c.code)}</span>${i && !base.has(c.code + c.section) ? '<span class="diff">different</span>' : ""}
+        <div class="ttl">${esc(c.title)}</div><span class="why">${esc(c.reasons[0] || "")}</span></td>
+      <td class="n">${esc(c.section)}</td><td class="n">${n0(c.credits)}</td><td>${dayTxt}</td><td>${tmTxt}</td>
+      <td class="nw">${room ? esc(room) : '<span class="muted">—</span>'}</td><td class="nw">${esc(c.instructor || "") || '<span class="muted">—</span>'}</td>
+      <td class="n seats ${seats !== "" && seats <= 3 ? "low" : ""}">${seats}</td></tr>`; }).join("") : "";
+  const cards = o ? `<div class="otabs">${tabs}</div><div class="opt ${CHOSEN === i ? "chosen" : ""}">
+    <div class="ohead"><h3>Option ${i + 1}</h3><span class="pill">${n0(o.total_credits)} credit hours</span>
+      ${o.validation.ok ? '<span class="pill g">No time clashes</span>' : `<span class="pill r">${esc(o.validation.issues.join("; "))}</span>`}
+      ${CHOSEN === i ? '<span class="pill g">Your choice</span>' : ""}</div>
+    <div class="obody"><div style="overflow-x:auto"><table class="sched"><thead><tr><th>Course</th><th>Section</th><th>Credits</th><th>Days</th><th>Time</th><th>Room</th><th>Instructor</th><th>Seats left</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+      ${o.validation.warnings.map(w => `<div class="muted" style="margin-top:8px;font-size:13px">${esc(w)}</div>`).join("")}</div>
+      <div><p class="wk-cap">Weekly view</p>${week(o)}</div></div>
+    <div id="ex${i}" class="explain">${EXPL[PLAN_ID + ":" + i] ? `<p>${esc(EXPL[PLAN_ID + ":" + i])}</p>` : ""}</div>
+    <div class="oacts"><button class="${CHOSEN === i ? "" : "primary"}" onclick="choose(${i})">${CHOSEN === i ? "Chosen — rebuild later semesters" : "Choose option " + (i + 1)}</button>
+      <button class="link" onclick="explain(${i})">Explain this option</button></div></div>` : "";
+  const blocked = p.blocked.length ? `<div class="card"><h3>Offered, but not available to you this term</h3><table class="t">${p.blocked.map(b =>
+    `<tr><td><b>${esc(b.code)}</b> ${esc(b.title)}</td><td class="muted">${esc(b.why)}</td></tr>`).join("")}</table></div>` : "";
+  const notOff = p.not_offered.length ? `<div class="card"><h3>Required, but not offered in ${esc(p.term_name)}</h3><p class="muted" style="margin:4px 0 0">${esc(p.not_offered.join(", "))}</p></div>` : "";
+  const elig = (p.eligible || []).length ? `<div class="card"><h3>Eligible for you in ${esc(p.term_name)}</h3>
+    <p class="muted" style="margin:2px 0 10px">Remaining courses that are offered this term, with prerequisites met and open seats. The options below are built from these.</p>
+    <table class="t"><thead><tr><th>Course</th><th>Title</th><th>Credits</th><th>Why</th><th>Open sections</th></tr></thead><tbody>
+    ${p.eligible.map(e => `<tr><td><b>${esc(e.code)}</b></td><td>${esc(e.title)}</td><td>${n0(e.credits)}</td><td class="muted">${esc(e.reasons.join("; "))}</td><td>${e.open_sections}</td></tr>`).join("")}</tbody></table></div>` : "";
+  $("options").innerHTML = top + elig + (p.options.length ? cards : `<div class="msg err">No clash-free option found for this term.</div>`)
+    + `<div style="height:14px"></div>` + blocked + notOff;
+}
+async function explain(i) {
+  const stop = waiting($("ex" + i), "Writing an explanation…");
+  try { const d = await api("/api/explain", { plan_id: PLAN_ID, index: i }); stop(); EXPL[PLAN_ID + ":" + i] = d.text; if ($("ex" + i)) $("ex" + i).innerHTML = `<p>${esc(d.text)}</p>`; }
+  catch (e) { stop(); if ($("ex" + i)) $("ex" + i).innerHTML = `<div class="muted">Explanation unavailable: ${esc(e.message)}. Is the Ollama app open?</div>`; }
+}
+async function personalize() {
+  const stop = waiting($("pz"), "Arranging the semesters around your interests…");
+  try { const d = await api("/api/personalize", {}); stop(); drawFuture(d.future);
+    if (d.future.source !== "gemma") $("pz").textContent = "The AI's version broke a rule, so the checked plan is kept: " + d.future.gemma_issues.slice(0, 2).join("; "); }
+  catch (e) { stop(); $("pz").textContent = "The AI advisor is unavailable: " + e.message; }
+}
+async function choose(i) {
+  busy($("future"), "Arranging your remaining courses into later semesters…");
+  try { const d = await api("/api/choose", { plan_id: PLAN_ID, index: i }); CHOSEN = i; drawOptions(); drawFuture(d.future); $("future").scrollIntoView({ behavior: "smooth" }); }
+  catch (e) { fail($("future"), e); }
+}
+function drawFuture(f) {
+  $("future").innerHTML = `<div class="card"><div class="row"><h2 style="margin:0">Your path to graduation</h2><span class="spacer"></span>
+    <span class="muted">Expected graduation</span><b style="font-family:var(--serif);font-size:18px;color:var(--ink)">${esc(f.graduates)}</b></div>
+    <p class="muted" style="margin:6px 0 0">Courses only. Timings for later terms aren't published yet. ${f.source === "gemma" ? "Suggested by the AI and checked against prerequisites and credit limits." : "Arranged by prerequisite order and credit limits."}</p>
+    <div class="row" style="margin-top:10px"><button onclick="personalize()">${f.source === "gemma" ? "Personalize again" : "Personalize with AI"}</button>
+      <span class="muted" id="pz">Reorders courses around your career interests; every change is checked against prerequisites and credit limits.</span></div>
+    ${f.unplaced.length ? `<div class="msg warn">Could not fit: ${esc(f.unplaced.join(", "))}</div>` : ""}
+    <div class="sems">${f.semesters.map((s, k) => `<div class="sem ${k === f.semesters.length - 1 ? "grad" : ""}">
+      <div class="row"><h3>${esc(s.name)}</h3><span class="spacer"></span><span class="muted">${n0(s.credits)} credit hours</span></div>
+      <ul>${s.items.map(it => `<li><span>${esc(it.code)}</span><span class="muted">${n0(it.credits)}</span></li>`).join("")}</ul></div>`).join("")}</div></div>`;
+}
+</script>
+</body>
+</html>

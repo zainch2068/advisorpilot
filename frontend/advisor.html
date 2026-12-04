@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advisor chat · FCCU Course Advisor</title>
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .chatwrap { display:grid; grid-template-columns:1fr 260px; gap:20px; align-items:start; }
+  .chat { background:var(--white); border:1px solid var(--line); border-radius:var(--radius); display:flex; flex-direction:column; height:calc(100vh - 230px); min-height:420px; }
+  .msgs { flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:12px; }
+  .m { max-width:78%; padding:10px 14px; border-radius:12px; line-height:1.5; white-space:pre-wrap; font-size:15px; }
+  .m.assistant { background:var(--paper); border:1px solid var(--line); align-self:flex-start; border-bottom-left-radius:4px; }
+  .m.user { background:var(--ink); color:#fff; align-self:flex-end; border-bottom-right-radius:4px; }
+  .m .rules { margin-top:10px; padding:8px 10px; background:var(--amberbg); color:var(--amber); border-radius:8px; font-size:13px; }
+  .m .rules b { display:block; margin-bottom:2px; }
+  .typing { color:var(--muted); font-size:14px; align-self:flex-start; }
+  .bar { display:flex; gap:10px; padding:14px; border-top:1px solid var(--line); }
+  .bar textarea { flex:1; resize:none; height:46px; font-size:15px; }
+  .side .card { padding:18px; }
+  .stat { padding:10px 0; border-top:1px solid var(--line); } .stat:first-of-type { border-top:none; }
+  .stat b { font-family:var(--serif); font-size:24px; color:var(--ink); display:block; }
+  .stat span { font-size:13px; color:var(--muted); }
+  .ideas button { display:block; width:100%; text-align:left; margin-top:8px; font-weight:500; }
+  .agentbar { display:flex; gap:12px; align-items:end; flex-wrap:wrap; margin-bottom:14px; }
+  .agentbar label { font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+  .agentbar select { min-width:200px; }
+  .agentbar .hint { font-size:13px; color:var(--muted); flex:1; min-width:240px; }
+  #out { margin-top:20px; }
+  .pcard { background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; }
+  .ptabs { display:flex; gap:6px; border-bottom:1px solid var(--line); margin:12px 0 0; }
+  .ptab { background:none; border:0; border-bottom:3px solid transparent; border-radius:0; padding:8px 14px; font-weight:600; color:var(--muted); cursor:pointer; }
+  .ptab.on { color:var(--ink); border-bottom-color:var(--gold); }
+  table.sched { width:100%; border-collapse:collapse; font-size:14px; margin-top:10px; }
+  table.sched th { text-align:left; font-size:12px; color:var(--muted); font-weight:600; padding:0 8px 6px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  table.sched td { padding:9px 8px; border-bottom:1px solid #EEF0F3; vertical-align:top; }
+  table.sched .code { font-weight:700; white-space:nowrap; } table.sched .nw { white-space:nowrap; }
+  table.sched .why { font-size:12px; color:var(--muted); }
+  .seats.low { color:var(--red); font-weight:600; }
+  .notes { margin-top:12px; font-size:14px; } .notes div { margin-top:4px; }
+  .acts { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; align-items:center; }
+  details.log { margin-top:16px; } details.log pre { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:12.5px; white-space:pre-wrap; margin:8px 0 0; }
+  .choice { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+  @media (max-width:860px) { .chatwrap { grid-template-columns:1fr; } .chat { height:70vh; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="pagehead"><h2>Advisor chat</h2><p>Tell the advisor your interests and goals. Ask for courses, a plan or a timetable and the agent builds clash-free plans you're eligible for — checked, explained and saved. Every course it mentions is checked against your record.</p></div>
+  <div id="msg"></div>
+  <div class="agentbar">
+    <label>Term to plan<select id="term"><option value="">Loading…</option></select></label>
+    <label>Department to list<select id="dept"><option value="">All departments</option></select></label>
+    <div class="hint">e.g. “I want to go into AI and finish by 8th semester with 15 credits — suggest my courses.”</div>
+  </div>
+  <div class="chatwrap">
+    <div class="chat">
+      <div class="msgs" id="msgs"></div>
+      <form class="bar" id="f"><textarea id="t" placeholder="Tell the advisor about your plans… (Enter to send)"></textarea>
+        <button class="primary" id="send">Send</button></form>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <div class="stat"><b id="sCg">–</b><span>CGPA · major</span></div>
+        <div class="stat"><b id="sRem">–</b><span>required courses left</span></div>
+        <div class="stat"><b id="sEl">–</b><span>eligible next term</span></div>
+        <p class="muted" id="sNote" style="margin:8px 0 0"></p>
+      </div>
+      <div class="card ideas"><b style="color:var(--ink)">Try asking</b>
+        <button type="button">I want to work in AI and data science.</button>
+        <button type="button">Which subjects should I take next semester?</button>
+        <button type="button">My CGPA is low — what should I do?</button>
+        <button type="button">I'm planning a master's abroad.</button>
+      </div>
+      <button type="button" id="reset" style="width:100%;justify-content:center">Start a new conversation</button>
+    </aside>
+  </div>
+  <div id="out"></div>
+</main>
+<script src="js/app.js"></script>
+<script>
+function render(m) {
+  const [text, rules] = m.content.split(/\n\n\[Checked by the rules\]\s*/);
+  return `<div class="m ${m.role}">${esc(text)}${rules ? `<div class="rules"><b>Checked by the rules</b>${esc(rules)}</div>` : ""}</div>`;
+}
+function show(d) {
+  $("msgs").innerHTML = d.messages.map(render).join("");
+  $("msgs").scrollTop = $("msgs").scrollHeight;
+  const s = d.summary;
+  $("sCg").textContent = `${s.cgpa ?? "–"} · ${s.major_cgpa ?? "–"}`; $("sRem").textContent = s.remaining; $("sEl").textContent = s.eligible || "–";
+  $("sNote").textContent = s.eligible ? "" : "Build timetables on Next semester so the advisor knows what you can take next term.";
+  if (!d.ollama.running || !d.ollama.has_model) $("msg").innerHTML = `<div class="msg warn">The AI advisor isn't available: ${d.ollama.running ? "run <b>ollama pull " + d.ollama.model + "</b> once" : "open the Ollama app"}. Then reload this page.</div>`;
+}
+async function load() { try { show(await api("/api/chat")); } catch (e) { fail($("msg"), e); $("f").hidden = true; } }
+async function send(text, extra = {}) {
+  if (!text.trim() || $("send").disabled) return;
+  $("t").value = ""; $("send").disabled = true;
+  $("msgs").insertAdjacentHTML("beforeend", render({ role: "user", content: text }) + `<div class="typing" id="typing"></div>`);
+  $("msgs").scrollTop = $("msgs").scrollHeight;
+  document.querySelectorAll(".ideas button").forEach(b => b.disabled = true);
+  const stop = waiting($("typing"), "Advisor is working (reading your goal, checking courses, building timetables)…");
+  try { const d = await api("/api/agent", { message: text, term: $("term").value, department: $("dept").value, ...extra });
+        $("msg").innerHTML = ""; LAST = d; drawOut(); }
+  catch (e) { fail($("msg"), e); }
+  stop(); $("send").disabled = false; document.querySelectorAll(".ideas button").forEach(b => b.disabled = false); await load();
+}
+
+/* ---------- agent result: plan options, review, save buttons, tool log ---------- */
+const n0 = x => (+x % 1 ? (+x).toFixed(1) : +x);
+const DAYS = { M: "Mon", T: "Tue", W: "Wed", R: "Thu", F: "Fri", S: "Sat" };
+let LAST = null, TAB = 0;
+const timed = c => (c.meetings || []).filter(m => m.start && !/TBD/i.test(m.start));
+function drawOut() {
+  const d = LAST, out = $("out");
+  if (!d) { out.innerHTML = ""; return; }
+  let h = "";
+  if (d.needs_choice) {
+    h += `<div class="pcard"><b>You're behind schedule.</b> Choose how to catch up and I'll build the plan:
+      <div class="choice"><button onclick="pick('increase')">More credits per semester</button>
+      <button onclick="pick('overload')">Overload (advisor approval)</button>
+      <button onclick="pick('extra')">Add semester(s)</button></div></div>`;
+  }
+  const p = d.plan;
+  if (p) {
+    if (TAB >= p.options.length) TAB = 0;
+    const o = p.options[TAB];
+    const rows = o ? o.courses.map(c => { const t = timed(c);
+      return `<tr><td><span class="code">${esc(c.code)}</span><div>${esc(c.title)}</div></td><td>${esc(c.section)}</td><td>${n0(c.credits)}</td>
+        <td class="nw">${t.length ? t.map(m => esc(m.days.split("").map(x => DAYS[x] || x).join(", "))).join("<br>") : '<span class="muted">To be announced</span>'}</td>
+        <td class="nw">${t.length ? t.map(m => esc(m.start + "–" + m.end)).join("<br>") : "—"}</td>
+        <td class="nw">${esc([...new Set(t.map(m => m.room).filter(Boolean))].join(", ") || "—")}</td>
+        <td class="nw">${esc(c.instructor || "—")}</td><td class="seats ${c.available <= 3 ? "low" : ""}">${c.available ?? ""}</td>
+        <td class="why">${esc((c.reasons || []).join("; "))}</td></tr>`; }).join("") : "";
+    h += `<div class="pcard"><h3 style="margin:0;font-family:var(--serif)">Plan for ${esc(p.term_name)}</h3>
+      ${p.feasibility_message ? `<p class="muted" style="margin:4px 0 0">${esc(p.feasibility_message)}</p>` : ""}
+      ${p.options.length ? `<div class="ptabs">${p.options.map((x, i) => `<button class="ptab ${i === TAB ? "on" : ""}" onclick="TAB=${i};drawOut()">${i ? "Backup " + i : "Recommended"} · ${n0(x.total_credits)} cr</button>`).join("")}</div>
+      <div style="overflow-x:auto"><table class="sched"><thead><tr><th>Course</th><th>Sec</th><th>Cr</th><th>Days</th><th>Time</th><th>Room</th><th>Instructor</th><th>Seats</th><th>Why</th></tr></thead><tbody>${rows}</tbody></table></div>`
+      : `<p>${esc(p.message || "No timetable fits this term.")}</p>`}
+      <div class="notes">${(d.review.problems || []).map(x => `<div class="msg warn">${esc(x)}</div>`).join("")}
+        ${(d.review.notes || []).map(x => `<div class="muted">Reviewer: ${esc(x)}</div>`).join("")}
+        ${d.review.ok ? '<div class="muted">Reviewer: every option passed the rule check (no clashes, open seats, prerequisites met).</div>' : ""}</div>
+      ${p.blocked.length ? `<details style="margin-top:10px"><summary>Offered but not possible now (${p.blocked.length})</summary>${p.blocked.map(b => `<div class="muted">${esc(b.code)} ${esc(b.title)} — ${esc(b.why)}</div>`).join("")}</details>` : ""}
+      ${d.files.markdown ? `<div class="acts"><button class="primary" onclick="dl('${esc(d.files.markdown)}')">Save plan (.md)</button>
+        <button onclick="dl('${esc(d.files.json)}')">Save plan (.json)</button><span class="muted">Also saved in outputs/plans/ on this computer.</span></div>` : ""}
+    </div>`;
+  }
+  if (d.steps.length) h += `<details class="log"><summary>Agent steps and tool calls</summary><pre>${esc(d.steps.join(" → "))}\n\n${esc(d.tool_log.join("\n") || "(no tools called)")}</pre></details>`;
+  out.innerHTML = h;
+}
+async function pick(choice) { await send("Build my plan with that choice.", { choice }); }
+async function dl(name) {
+  try { const f = await api("/api/agent/file?name=" + encodeURIComponent(name));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([f.content], { type: name.endsWith(".json") ? "application/json" : "text/markdown" }));
+    a.download = f.name; a.click(); URL.revokeObjectURL(a.href);
+  } catch (e) { fail($("msg"), e); }
+}
+async function loadTerms() {
+  try { const t = (await api("/api/terms")).terms;
+    $("term").innerHTML = t.map(([v, n]) => `<option value="${esc(v)}">${esc(n)}</option>`).join("");
+    try { const q = await api("/api/questions"); if (q.plan_from_term && t.some(x => x[0] === q.plan_from_term)) $("term").value = q.plan_from_term; } catch (e) {}
+    await loadDepts();
+  } catch (e) { $("term").innerHTML = '<option value="">Portal unavailable</option>'; }
+}
+async function loadDepts() {
+  if (!$("term").value) return;
+  try { const d = (await api("/api/departments?term=" + encodeURIComponent($("term").value))).departments;
+    $("dept").innerHTML = '<option value="">All departments</option>' + d.map(([v, n]) => `<option value="${esc(v)}">${esc(n)}</option>`).join("");
+  } catch (e) {}
+}
+$("term").onchange = loadDepts;
+$("f").onsubmit = e => { e.preventDefault(); send($("t").value); };
+$("t").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("t").value); } });
+document.querySelectorAll(".ideas button").forEach(b => b.onclick = () => send(b.textContent));
+$("reset").onclick = async () => { show(await api("/api/chat/reset", {})); };
+header("advisor.html").then(() => { load(); loadTerms(); });
+api("/api/warm", {}).catch(() => {});
+</script>
+</body>
+</html>

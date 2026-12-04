@@ -1,0 +1,226 @@
+{
+  "E1_unit_tests": {
+    "summary": "26 passed in 2.13s",
+    "seconds": 3.1,
+    "all_passed": true
+  },
+  "E2_paste_reader": {
+    "variants": [
+      {
+        "variant": "Tab-separated copy (Chrome)",
+        "rows_read": 38,
+        "totals_match": true,
+        "warnings": 0,
+        "in_progress_term": "Fall 2026",
+        "registered_terms": [
+          "Spring 2027"
+        ],
+        "ms": 0.8,
+        "correct": true
+      },
+      {
+        "variant": "Space-separated copy (other browser)",
+        "rows_read": 38,
+        "totals_match": true,
+        "warnings": 0,
+        "in_progress_term": "Fall 2026",
+        "registered_terms": [
+          "Spring 2027"
+        ],
+        "ms": 0.76,
+        "correct": true
+      },
+      {
+        "variant": "Windows line endings (CRLF)",
+        "rows_read": 38,
+        "totals_match": true,
+        "warnings": 0,
+        "in_progress_term": "Fall 2026",
+        "registered_terms": [
+          "Spring 2027"
+        ],
+        "ms": 0.74,
+        "correct": true
+      },
+      {
+        "variant": "Extra blank lines and spaces",
+        "rows_read": 38,
+        "totals_match": true,
+        "warnings": 0,
+        "in_progress_term": "Fall 2026",
+        "registered_terms": [
+          "Spring 2027"
+        ],
+        "ms": 0.83,
+        "correct": true
+      },
+      {
+        "variant": "Menu / page text pasted around it",
+        "rows_read": 38,
+        "totals_match": true,
+        "warnings": 0,
+        "in_progress_term": "Fall 2026",
+        "registered_terms": [
+          "Spring 2027"
+        ],
+        "ms": 0.8,
+        "correct": true
+      },
+      {
+        "variant": "One course row missing",
+        "rows_read": 37,
+        "totals_match": false,
+        "warnings": 2,
+        "in_progress_term": "Fall 2026",
+        "registered_terms": [
+          "Spring 2027"
+        ],
+        "ms": 0.75,
+        "correct": true
+      },
+      {
+        "variant": "Not a transcript",
+        "rows_read": 0,
+        "totals_match": null,
+        "warnings": 1,
+        "in_progress_term": null,
+        "registered_terms": [],
+        "ms": 0.01,
+        "correct": true
+      }
+    ],
+    "correct": 7,
+    "total": 7,
+    "median_ms": 0.76,
+    "status_counts_sample": {
+      "registered": 6,
+      "in_progress": 6,
+      "completed": 26
+    },
+    "printed_totals": {
+      "attempted": 83.0,
+      "earned": 83.0,
+      "quality_points": 325.3
+    },
+    "validation_errors": 0
+  },
+  "E3_timetables": {
+    "scenarios": 300,
+    "credit_target": 15,
+    "options_returned": 899,
+    "scenarios_with_3_options": 299,
+    "violations_in_returned_options": {
+      "clash": 0,
+      "full": 0,
+      "prereq": 0,
+      "over_credit": 0,
+      "duplicate": 0
+    },
+    "prereq_blocking_accuracy": "1066/1066",
+    "reached_target_dfs": 299,
+    "reached_target_greedy": 297,
+    "mean_credits_dfs": 14.99,
+    "mean_credits_greedy": 14.96,
+    "runtime_ms_median": 33.5,
+    "runtime_ms_p95": 196.5,
+    "runtime_ms_max": 367.1,
+    "credits_hist_dfs": {
+      "12.0": 1,
+      "15.0": 299
+    },
+    "credits_hist_greedy": {
+      "9": 1,
+      "12": 2,
+      "15": 297
+    }
+  },
+  "E3b_timetables_crowded": {
+    "scenarios": 300,
+    "credit_target": 15,
+    "options_returned": 892,
+    "scenarios_with_3_options": 296,
+    "violations_in_returned_options": {
+      "clash": 0,
+      "full": 0,
+      "prereq": 0,
+      "over_credit": 0,
+      "duplicate": 0
+    },
+    "prereq_blocking_accuracy": "1078/1078",
+    "reached_target_dfs": 282,
+    "reached_target_greedy": 256,
+    "mean_credits_dfs": 14.78,
+    "mean_credits_greedy": 14.49,
+    "runtime_ms_median": 5.9,
+    "runtime_ms_p95": 31.1,
+    "runtime_ms_max": 81.9,
+    "credits_hist_dfs": {
+      "9.0": 4,
+      "12.0": 14,
+      "15.0": 282
+    },
+    "credits_hist_greedy": {
+      "9": 7,
+      "12": 37,
+      "15": 256
+    }
+  },
+  "E4_reply_guard": {
+    "cases": 25,
+    "true_codes": 15,
+    "v1": {
+      "true_pos": 12,
+      "false_pos": 0,
+      "false_neg": 3,
+      "precision": 1.0,
+      "recall": 0.8,
+      "mismatches": [
+        {
+          "reply": "Take comp 999 too.",
+          "expected": [
+            "COMP 999"
+          ],
+          "flagged": []
+        },
+        {
+          "reply": "Do ENGL 2010 writing.",
+          "expected": [
+            "ENGL 2010"
+          ],
+          "flagged": []
+        },
+        {
+          "reply": "Take Comp 455 for machine learning.",
+          "expected": [
+            "COMP 455"
+          ],
+          "flagged": []
+        }
+      ]
+    },
+    "v2": {
+      "true_pos": 15,
+      "false_pos": 0,
+      "false_neg": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mismatches": []
+    }
+  },
+  "E5_privacy": {
+    "personal_strings_in_paste": 4,
+    "found_in_parsed_data": [],
+    "fields_kept": [
+      "code",
+      "credits_attempted",
+      "credits_earned",
+      "flags",
+      "grade",
+      "quality_points",
+      "section",
+      "start_date",
+      "term",
+      "title"
+    ]
+  }
+}

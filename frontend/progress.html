@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remaining courses · FCCU Course Advisor</title>
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .hero { display:grid; grid-template-columns:220px 1fr; gap:32px; align-items:center; }
+  .ring { width:180px; height:180px; border-radius:50%; display:grid; place-items:center; margin:auto; }
+  .ring > div { width:146px; height:146px; border-radius:50%; background:#fff; display:grid; place-items:center; text-align:center; }
+  .ring b { font-family:var(--serif); font-weight:600; font-size:38px; color:var(--ink); display:block; line-height:1; } .ring span { font-size:13px; color:var(--muted); }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+  .kpi { padding:14px 18px; border-left:1px solid var(--line); } .kpi:nth-child(n+4) { border-top:1px solid var(--line); }
+  .kpi b { font-family:var(--serif); font-weight:600; font-size:28px; display:block; line-height:1.2; color:var(--ink); } .kpi span { font-size:13px; color:var(--muted); }
+  .kpi.g b { color:var(--green); }
+  .toolbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; position:sticky; top:64px; background:var(--paper); padding:10px 0; z-index:2; }
+  .seg { display:inline-flex; border:1px solid var(--line2); border-radius:8px; overflow:hidden; background:#fff; }
+  .seg button { border:none; border-radius:0; padding:8px 14px; font-weight:600; }
+  .seg button + button { border-left:1px solid var(--line); }
+  .seg button.on { background:var(--navy); color:#fff; }
+  .seg .n { font-size:12px; background:var(--rem); border-radius:10px; padding:1px 7px; margin-left:5px; }
+  .seg button.on .n { background:rgba(255,255,255,.25); }
+  .group { background:#fff; border:1px solid var(--line); border-radius:10px; margin-bottom:12px; overflow:hidden; }
+  .ghead { display:flex; align-items:center; gap:16px; padding:14px 18px; cursor:pointer; border-bottom:1px solid var(--line); }
+  .ghead h3 { margin:0; font-size:16px; color:var(--ink); min-width:200px; font-weight:600; }
+  .pbar { flex:1; height:6px; background:var(--rem); border-radius:6px; overflow:hidden; min-width:120px; }
+  .pbar i { display:block; height:100%; background:var(--green); border-radius:6px; }
+  .gstat { font-size:12px; color:var(--muted); white-space:nowrap; min-width:190px; text-align:right; }
+  .badge { font-size:12px; font-weight:700; padding:3px 9px; border-radius:20px; white-space:nowrap; }
+  .badge.prog { background:var(--goldbg); color:var(--amber); } tr.in_progress .ic, tr.registered .ic { color:var(--gold); }
+  .badge.done { background:var(--greenbg); color:var(--green); } .badge.left { background:var(--rem); color:var(--ink2); }
+  .gnote { padding:8px 18px; font-size:13px; color:var(--muted); background:var(--paper); border-bottom:1px solid var(--line); }
+  table.c { width:100%; border-collapse:collapse; }
+  table.c td { padding:10px 18px; border-bottom:1px solid var(--line); font-size:14px; }
+  table.c tr:last-child td { border-bottom:none; }
+  tr.completed .ic { color:var(--green); } tr.remaining .ic { color:var(--line2); }
+
+  .ic { font-size:16px; width:30px; }
+  .code { font-weight:700; width:110px; white-space:nowrap; } .slot { color:var(--ink2); }
+  .cr { width:90px; text-align:right; white-space:nowrap; } .cr small { color:var(--muted); }
+  .gr { width:80px; text-align:center; }
+  .gr span { display:inline-block; min-width:34px; padding:2px 6px; border-radius:6px; background:var(--rem); font-weight:700; color:var(--ink); font-size:12px; }
+  .st { width:120px; text-align:right; }
+  .hidden { display:none !important; }
+  .side { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:900px) { .hero, .side { grid-template-columns:1fr; } .kpis { grid-template-columns:1fr 1fr; } .kpi { border-left:none; border-top:1px solid var(--line); } .gstat { display:none; } .toolbar { top:0; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="pagehead"><h2>Remaining courses</h2><p>Every requirement on your degree audit, checked against your transcript. <span id="prog"></span></p></div>
+  <div id="msg"></div>
+
+  <div id="dash" hidden>
+    <div class="card hero">
+      <div class="ring" id="ring"><div><span id="ringpct"></span></div></div>
+      <div>
+        <div class="kpis">
+          <div class="kpi n"><b id="k-total"></b><span>credit hours required</span></div>
+          <div class="kpi g"><b id="k-earned"></b><span>credit hours completed</span></div>
+          <div class="kpi r"><b id="k-left"></b><span>credit hours remaining</span></div>
+          <div class="kpi g"><b id="k-cdone"></b><span>courses completed</span></div>
+          <div class="kpi r"><b id="k-cleft"></b><span>courses remaining</span></div>
+          <div class="kpi n"><b id="k-cgpa"></b><span id="k-cgpa-l">CGPA · major CGPA</span></div>
+        </div>
+        <div class="muted" id="upper" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <div id="alerts"></div>
+
+    <div class="toolbar">
+      <div class="seg" id="filter">
+        <button data-f="all" class="on">All<span class="n" id="n-all"></span></button>
+        <button data-f="completed">Completed<span class="n" id="n-done"></span></button>
+        <button data-f="in_progress">In progress<span class="n" id="n-ip"></span></button>
+        <button data-f="registered">Registered<span class="n" id="n-reg"></span></button>
+        <button data-f="remaining">Remaining<span class="n" id="n-left"></span></button>
+      </div>
+      <input id="q" placeholder="Search code or title…" style="width:220px">
+      <button id="expand">Collapse all</button>
+      <span style="flex:1"></span>
+      <a class="btn primary" href="plan.html">Plan next semester</a>
+    </div>
+
+    <div id="groups"></div>
+
+    <div class="side">
+      <div class="card"><b>In progress</b> <span class="muted">— courses you're taking now (counted as done when planning next term)</span>
+        <table class="c" id="ipList"></table></div>
+      <div class="card"><b>Registered for next term</b> <span class="muted">— already selected (counted as planned)</span>
+        <table class="c" id="regList"></table></div>
+      <div class="card"><b>Failed — needs repeating</b> <span class="muted">— not passed in any later attempt</span>
+        <table class="c" id="failList"></table></div>
+      <div class="card"><b>Not part of your audit</b> <span class="muted">— passed, but no requirement uses them (count toward total credits)</span>
+        <table class="c" id="extra"></table></div>
+      <div class="card"><b>All unsuccessful attempts</b> <span class="muted">— F / W history (no credit)</span>
+        <table class="c" id="attempts"></table></div>
+    </div>
+    <div class="muted" id="src"></div>
+  </div>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+let DATA = null, FILTER = "all";
+const num = x => (+x % 1 ? (+x).toFixed(1) : +x);
+
+async function load() {
+  $("msg").innerHTML = `<div class="msg info">Loading your progress — fetching credit hours live from the portal…</div>`;
+  try {
+    DATA = await api("/api/remaining");
+    $("msg").innerHTML = ""; $("dash").hidden = false; draw();
+  } catch (e) {
+    $("dash").hidden = true;
+    $("msg").innerHTML = `<div class="msg err">${esc(e.message)} <a href="setup.html">Finish setup</a></div>`;
+  }
+}
+
+function draw() {
+  const t = DATA.totals, c = DATA.cgpa;
+  $("prog").textContent = [DATA.program, DATA.catalog_year].filter(Boolean).join(" · ");
+  $("ring").style.background = `conic-gradient(var(--gold) ${t.percent * 3.6}deg, var(--rem) 0)`;
+  $("ringpct").innerHTML = `<b>${t.percent}%</b><span>${num(t.earned_credits)} of ${num(t.required_credits)} credits</span>`;
+  $("k-total").textContent = num(t.required_credits); $("k-earned").textContent = num(t.earned_credits); $("k-left").textContent = num(t.remaining_credits);
+  $("k-cdone").textContent = t.courses_done; $("k-cleft").textContent = t.courses_left;
+  $("k-cgpa").textContent = `${c.cgpa ?? "—"} · ${c.major_cgpa ?? "—"}`;
+  $("upper").textContent = t.upper_needed ? `300/400-level courses: ${t.upper_done} of ${t.upper_needed} done` : "";
+  $("n-all").textContent = t.courses_total; $("n-done").textContent = t.courses_done; $("n-left").textContent = t.courses_left; $("n-ip").textContent = t.courses_in_progress || 0; $("n-reg").textContent = t.courses_registered || 0;
+  $("alerts").innerHTML = c.warnings.map(w => `<div class="msg warn">${esc(w)}</div>`).join("")
+    + DATA.retakes.map(r => `<div class="msg warn">↻ Retake suggestion: <b>${esc(r.code)}</b> (${esc(r.grade)}) — ${esc(r.why)}</div>`).join("");
+
+  $("groups").innerHTML = DATA.groups.map((g, gi) => {
+    const pct = g.credits_total ? Math.round(100 * g.credits_done / g.credits_total) : 100;
+    return `<div class="group" data-g="${gi}">
+      <div class="ghead" data-toggle="${gi}"><h3>${esc(g.group)}</h3>
+        <div class="pbar"><i style="width:${pct}%"></i></div>
+        <div class="gstat">${g.done}/${g.total} courses · ${num(g.credits_done)}/${num(g.credits_total)} cr</div>
+        <span class="badge ${g.complete ? "done" : "left"}">${g.complete ? "Complete" : `${g.total - g.done} left`}</span></div>
+      ${g.note ? `<div class="gnote">${esc(g.note)}</div>` : ""}
+      <table class="c">${g.items.map(i => `<tr class="${i.status}" data-s="${i.status}" data-q="${esc(((i.code || "") + " " + i.title).toLowerCase())}">
+        <td class="ic">${i.status === "completed" ? "✔" : i.status === "in_progress" ? "◐" : i.status === "registered" ? "◔" : "○"}</td>
+        <td class="code">${i.code ? esc(i.code) : `<span class="slot">${i.kind === "choice" ? "Choice" : "Open slot"}</span>`}</td>
+        <td class="${i.code ? "" : "slot"}">${esc(i.title) || '<span class="muted">—</span>'}</td>
+        <td class="cr">${i.estimated ? `~${num(i.credits)} <small>cr</small>` : `${num(i.credits)} <small>cr</small>`}</td>
+        <td class="gr">${i.grade ? `<span>${esc(i.grade)}</span>` : ""}</td>
+        <td class="st"><span class="badge ${i.status === "completed" ? "done" : i.status === "in_progress" || i.status === "registered" ? "prog" : "left"}">${i.status === "completed" ? "Completed" : i.status === "in_progress" ? "In progress" : i.status === "registered" ? "Registered" : "Remaining"}</span></td></tr>`).join("")}</table></div>`;
+  }).join("");
+  document.querySelectorAll("[data-toggle]").forEach(h => h.onclick = () => h.parentElement.querySelector("table").classList.toggle("hidden"));
+
+  const row = i => `<tr class="completed"><td class="ic">✔</td><td class="code">${esc(i.code)}</td><td>${esc(i.title)}</td><td class="cr">${num(i.credits)} <small>cr</small></td><td class="gr">${i.grade ? `<span>${esc(i.grade)}</span>` : ""}</td></tr>`;
+  const cmp = DATA.comparison || {};
+  $("extra").innerHTML = (cmp.unmatched || []).map(i => `<tr><td class="code">${esc(i.code)}</td><td>${esc(i.title)}</td><td class="cr">${i.credits ? num(i.credits) + " <small>cr</small>" : ""}</td></tr>`).join("") || `<tr><td class="muted">None</td></tr>`;
+  $("ipList").innerHTML = (cmp.in_progress || []).map(i => `<tr><td class="code">${esc(i.code)}</td><td>${esc(i.title)} <span class="muted">${esc(i.term)}</span></td><td class="muted">${esc(i.fills || "not in your audit")}</td></tr>`).join("") || `<tr><td class="muted">None</td></tr>`;
+  $("regList").innerHTML = (cmp.registered || []).map(i => `<tr><td class="code">${esc(i.code)}</td><td>${esc(i.title)} <span class="muted">${esc(i.term)}</span></td><td class="muted">${esc(i.fills || "not in your audit")}</td></tr>`).join("") || `<tr><td class="muted">None</td></tr>`;
+  $("failList").innerHTML = (cmp.failed_to_repeat || []).map(i => `<tr><td class="code">${esc(i.code)}</td><td>${esc(i.title)} <span class="muted">${esc(i.term)}</span></td><td class="gr"><span style="background:var(--redbg);color:var(--red)">${esc(i.grade)}</span></td><td class="muted">${i.required ? "required: must repeat" : "elective: repeat or replace"}</td></tr>`).join("") || `<tr><td class="muted">None</td></tr>`;
+  $("attempts").innerHTML = DATA.attempts.map(a => `<tr><td class="ic" style="color:var(--red)">✖</td><td class="code">${esc(a.code)}</td><td>${esc(a.title)} <span class="muted">${esc(a.term)}</span></td><td class="gr"><span style="background:var(--redbg);color:var(--red)">${esc(a.grade)}</span></td></tr>`).join("") || `<tr><td class="muted">None</td></tr>`;
+  $("src").textContent = DATA.info_terms?.length ? `Credit hours for remaining courses come live from the portal (${DATA.info_terms.join(", ")}). "~" = not offered recently, estimated.`
+    : `Portal not reachable — credit hours marked "~" are estimates.`;
+  applyFilter();
+}
+
+function applyFilter() {
+  const q = $("q").value.trim().toLowerCase();
+  document.querySelectorAll(".group").forEach(g => {
+    let shown = 0;
+    g.querySelectorAll("tr[data-s]").forEach(tr => {
+      const ok = (FILTER === "all" || tr.dataset.s === FILTER) && (!q || tr.dataset.q.includes(q));
+      tr.classList.toggle("hidden", !ok); shown += ok;
+    });
+    g.classList.toggle("hidden", shown === 0);
+  });
+}
+
+$("filter").querySelectorAll("button").forEach(b => b.onclick = () => {
+  FILTER = b.dataset.f; $("filter").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); applyFilter(); });
+$("q").oninput = applyFilter;
+$("expand").onclick = () => {
+  const tables = [...document.querySelectorAll(".group table")], collapse = $("expand").textContent.startsWith("Collapse");
+  tables.forEach(t => t.classList.toggle("hidden", collapse)); $("expand").textContent = collapse ? "Expand all" : "Collapse all"; };
+header("progress.html").then(load);
+</script>
+</body>
+</html>

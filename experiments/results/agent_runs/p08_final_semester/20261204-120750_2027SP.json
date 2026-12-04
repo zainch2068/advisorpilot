@@ -1,0 +1,691 @@
+{
+  "saved_at": "2026-12-04T12:07:50",
+  "term": "2027SP",
+  "answers": {
+    "credits": 15,
+    "current_semester": 8,
+    "target_semesters": 8,
+    "use_summer": "no",
+    "interests": null,
+    "term": "2027SP"
+  },
+  "goal": {
+    "interests": [],
+    "career_goal": "",
+    "credits_per_semester": null,
+    "target_semesters": null,
+    "use_summer": null,
+    "wants_plan": true,
+    "source": "rules"
+  },
+  "plan": {
+    "gap": {
+      "requirements": [
+        {
+          "id": "r0",
+          "group": "General Education",
+          "type": "all_of",
+          "note": "",
+          "done": [
+            "UNIV 100",
+            "URDU 101",
+            "WRCM 101",
+            "WRCM 102",
+            "PKST 101"
+          ],
+          "missing": [],
+          "complete": true
+        },
+        {
+          "id": "r5",
+          "group": "Mathematics",
+          "type": "all_of",
+          "note": "",
+          "done": [
+            "MATH 120",
+            "STAT 210",
+            "MATH 230"
+          ],
+          "missing": [],
+          "complete": true
+        },
+        {
+          "id": "r6",
+          "group": "Core Courses",
+          "type": "all_of",
+          "note": "",
+          "done": [
+            "COMP 102",
+            "COMP 111",
+            "COMP 113",
+            "COMP 200",
+            "COMP 206",
+            "COMP 220",
+            "COMP 300",
+            "COMP 301",
+            "COMP 302",
+            "COMP 303",
+            "COMP 311",
+            "COMP 360",
+            "COMP 401",
+            "COMP 410",
+            "COMP 420",
+            "COMP 451",
+            "COMP 497A"
+          ],
+          "missing": [
+            "COMP 497B"
+          ],
+          "complete": false
+        },
+        {
+          "id": "r1",
+          "group": "Religious studies",
+          "type": "one_of",
+          "note": "",
+          "done": [
+            "ISLM 101"
+          ],
+          "options": [],
+          "complete": true
+        },
+        {
+          "id": "r2",
+          "group": "Humanities",
+          "type": "n_from_depts",
+          "note": "",
+          "done": [
+            "PHIL 101",
+            "ENGL 102"
+          ],
+          "depts": [
+            "ENGL",
+            "MCOM",
+            "PHIL",
+            "URDU"
+          ],
+          "count_left": 0,
+          "min_credits": 0.0,
+          "complete": true
+        },
+        {
+          "id": "r3",
+          "group": "Social Sciences",
+          "type": "n_from_depts",
+          "note": "",
+          "done": [
+            "SOCL 101",
+            "PSYC 101"
+          ],
+          "depts": [
+            "ECON",
+            "PSYC",
+            "SOCL"
+          ],
+          "count_left": 0,
+          "min_credits": 0.0,
+          "complete": true
+        },
+        {
+          "id": "r4",
+          "group": "Science Lab",
+          "type": "n_from_depts",
+          "note": "",
+          "done": [
+            "BIOL 101"
+          ],
+          "depts": [
+            "BIOL",
+            "CHEM",
+            "PHYS"
+          ],
+          "count_left": 0,
+          "min_credits": 4.0,
+          "complete": true
+        },
+        {
+          "id": "r7",
+          "group": "Major Electives",
+          "type": "credits_from",
+          "note": "",
+          "done": [
+            "CSCS 455",
+            "CSCS 440"
+          ],
+          "depts": [
+            "CSCS"
+          ],
+          "credits_left": 15.0,
+          "complete": false
+        }
+      ],
+      "must_take": [
+        "COMP 497B"
+      ],
+      "choices": [],
+      "slots": [
+        {
+          "id": "r7",
+          "group": "Major Electives",
+          "type": "credits_from",
+          "note": "",
+          "done": [
+            "CSCS 455",
+            "CSCS 440"
+          ],
+          "depts": [
+            "CSCS"
+          ],
+          "credits_left": 15.0,
+          "complete": false
+        }
+      ],
+      "passed": [
+        "BIOL 101",
+        "COMP 102",
+        "COMP 111",
+        "COMP 113",
+        "COMP 200",
+        "COMP 206",
+        "COMP 220",
+        "COMP 300",
+        "COMP 301",
+        "COMP 302",
+        "COMP 303",
+        "COMP 311",
+        "COMP 360",
+        "COMP 401",
+        "COMP 410",
+        "COMP 420",
+        "COMP 451",
+        "COMP 497A",
+        "CSCS 440",
+        "CSCS 455",
+        "ENGL 102",
+        "GEOG 101",
+        "ISLM 101",
+        "MATH 120",
+        "MATH 230",
+        "MCOM 101",
+        "PHIL 101",
+        "PKST 101",
+        "PSYC 101",
+        "SOCL 101",
+        "STAT 210",
+        "UNIV 100",
+        "URDU 101",
+        "WRCM 101",
+        "WRCM 102"
+      ],
+      "credits_earned": 106.0,
+      "credits_left": 14.0,
+      "upper_done": 13,
+      "upper_left": 0
+    },
+    "cgpa": {
+      "cgpa": 3.43,
+      "cgpa_calculated": 3.43,
+      "major_cgpa": 3.47,
+      "warnings": []
+    },
+    "retakes": [],
+    "deficiency": {
+      "applies": null,
+      "status": "ask",
+      "courses": [
+        "MATH 101",
+        "MATH 102"
+      ],
+      "total_credits": null,
+      "note": "pre-medical background"
+    },
+    "feasibility": {
+      "credits_left": 14.0,
+      "load": 15,
+      "summer_credits": 0,
+      "target_semesters": 8,
+      "current_semester": 8,
+      "semesters_left": 1,
+      "capacity": 15,
+      "danger": false,
+      "final_target": 8,
+      "terms": [
+        "2027SP"
+      ],
+      "message": "You can finish in 8 semesters at 15 credit hours per semester.",
+      "caps": [
+        15
+      ]
+    },
+    "term": "2027SP",
+    "term_name": "Spring 2027",
+    "credit_target": 14,
+    "options": [
+      {
+        "courses": [
+          {
+            "code": "COMP 497B",
+            "title": "Senior Project II",
+            "credits": 3,
+            "section": "A",
+            "instructor": "R Shah",
+            "available": 12,
+            "meetings": [
+              {
+                "days": "",
+                "start": "",
+                "end": "",
+                "room": ""
+              }
+            ],
+            "kind": "required",
+            "fills": "Core Courses",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "CSCS 480",
+            "title": "Cloud Computing",
+            "credits": 3,
+            "section": "B",
+            "instructor": "M Iqbal",
+            "available": 25,
+            "meetings": [
+              {
+                "days": "MW",
+                "start": "09:30",
+                "end": "10:45",
+                "room": "SBLOCK S280"
+              }
+            ],
+            "kind": "slot",
+            "fills": "Major Electives",
+            "hard": false,
+            "reasons": [
+              "counts toward: Major Electives",
+              "you did well in its prerequisites"
+            ]
+          },
+          {
+            "code": "CSCS 460",
+            "title": "Deep Learning",
+            "credits": 3,
+            "section": "A",
+            "instructor": "N Malik",
+            "available": 12,
+            "meetings": [
+              {
+                "days": "TR",
+                "start": "11:00",
+                "end": "12:15",
+                "room": "SBLOCK S402"
+              }
+            ],
+            "kind": "slot",
+            "fills": "Major Electives",
+            "hard": false,
+            "reasons": [
+              "counts toward: Major Electives",
+              "you did well in its prerequisites"
+            ]
+          },
+          {
+            "code": "CSCS 470",
+            "title": "Data Mining and Analytics",
+            "credits": 3,
+            "section": "A",
+            "instructor": "S Raza",
+            "available": 30,
+            "meetings": [
+              {
+                "days": "F",
+                "start": "09:00",
+                "end": "11:50",
+                "room": "SBLOCK S152"
+              }
+            ],
+            "kind": "slot",
+            "fills": "Major Electives",
+            "hard": false,
+            "reasons": [
+              "counts toward: Major Electives",
+              "you did well in its prerequisites"
+            ]
+          }
+        ],
+        "total_credits": 12.0,
+        "hard_count": 0,
+        "validation": {
+          "ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      {
+        "courses": [
+          {
+            "code": "COMP 497B",
+            "title": "Senior Project II",
+            "credits": 3,
+            "section": "A",
+            "instructor": "R Shah",
+            "available": 12,
+            "meetings": [
+              {
+                "days": "",
+                "start": "",
+                "end": "",
+                "room": ""
+              }
+            ],
+            "kind": "required",
+            "fills": "Core Courses",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "CSCS 480",
+            "title": "Cloud Computing",
+            "credits": 3,
+            "section": "A",
+            "instructor": "F Ahmed",
+            "available": 20,
+            "meetings": [
+              {
+                "days": "TR",
+                "start": "11:00",
+                "end": "12:15",
+                "room": "SBLOCK S184"
+              }
+            ],
+            "kind": "slot",
+            "fills": "Major Electives",
+            "hard": false,
+            "reasons": [
+              "counts toward: Major Electives",
+              "you did well in its prerequisites"
+            ]
+          },
+          {
+            "code": "CSCS 470",
+            "title": "Data Mining and Analytics",
+            "credits": 3,
+            "section": "A",
+            "instructor": "S Raza",
+            "available": 30,
+            "meetings": [
+              {
+                "days": "F",
+                "start": "09:00",
+                "end": "11:50",
+                "room": "SBLOCK S152"
+              }
+            ],
+            "kind": "slot",
+            "fills": "Major Electives",
+            "hard": false,
+            "reasons": [
+              "counts toward: Major Electives",
+              "you did well in its prerequisites"
+            ]
+          },
+          {
+            "code": "CSCS 450",
+            "title": "Web and Mobile Application Development",
+            "credits": 3,
+            "section": "A",
+            "instructor": "F Ahmed",
+            "available": 20,
+            "meetings": [
+              {
+                "days": "TR",
+                "start": "08:00",
+                "end": "09:15",
+                "room": "SBLOCK S162"
+              }
+            ],
+            "kind": "slot",
+            "fills": "Major Electives",
+            "hard": false,
+            "reasons": [
+              "counts toward: Major Electives"
+            ]
+          }
+        ],
+        "total_credits": 12.0,
+        "hard_count": 0,
+        "validation": {
+          "ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      {
+        "courses": [
+          {
+            "code": "COMP 497B",
+            "title": "Senior Project II",
+            "credits": 3,
+            "section": "A",
+            "instructor": "R Shah",
+            "available": 12,
+            "meetings": [
+              {
+                "days": "",
+                "start": "",
+                "end": "",
+                "room": ""
+              }
+            ],
+            "kind": "required",
+            "fills": "Core Courses",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "CSCS 480",
+            "title": "Cloud Computing",
+            "credits": 3,
+            "section": "A",
+            "instructor": "F Ahmed",
+            "available": 20,
+            "meetings": [
+              {
+                "days": "TR",
+                "start": "11:00",
+                "end": "12:15",
+                "room": "SBLOCK S184"
+              }
+            ],
+            "kind": "slot",
+            "fills": "Major Electives",
+            "hard": false,
+            "reasons": [
+              "counts toward: Major Electives",
+              "you did well in its prerequisites"
+            ]
+          },
+          {
+            "code": "CSCS 470",
+            "title": "Data Mining and Analytics",
+            "credits": 3,
+            "section": "A",
+            "instructor": "S Raza",
+            "available": 30,
+            "meetings": [
+              {
+                "days": "F",
+                "start": "09:00",
+                "end": "11:50",
+                "room": "SBLOCK S152"
+              }
+            ],
+            "kind": "slot",
+            "fills": "Major Electives",
+            "hard": false,
+            "reasons": [
+              "counts toward: Major Electives",
+              "you did well in its prerequisites"
+            ]
+          },
+          {
+            "code": "CSCS 485",
+            "title": "Human Computer Interaction",
+            "credits": 3,
+            "section": "B",
+            "instructor": "Z Ali",
+            "available": 25,
+            "meetings": [
+              {
+                "days": "MW",
+                "start": "08:00",
+                "end": "09:15",
+                "room": "SBLOCK S367"
+              }
+            ],
+            "kind": "slot",
+            "fills": "Major Electives",
+            "hard": false,
+            "reasons": [
+              "counts toward: Major Electives"
+            ]
+          }
+        ],
+        "total_credits": 12.0,
+        "hard_count": 0,
+        "validation": {
+          "ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    ],
+    "message": null,
+    "blocked": [],
+    "not_offered": [],
+    "prerequisites_read": {
+      "COMP 497B": "COMP 497A",
+      "CSCS 450": "COMP 200",
+      "CSCS 460": "CSCS 455",
+      "CSCS 470": "COMP 302",
+      "CSCS 480": "COMP 311",
+      "CSCS 485": "COMP 200",
+      "CSCS 490": "MATH 230",
+      "CSCS 495": "None"
+    },
+    "eligible": [
+      {
+        "code": "COMP 497B",
+        "title": "Senior Project II",
+        "credits": 3,
+        "kind": "required",
+        "fills": "Core Courses",
+        "reasons": [
+          "required for graduation"
+        ],
+        "open_sections": 1
+      },
+      {
+        "code": "CSCS 480",
+        "title": "Cloud Computing",
+        "credits": 3,
+        "kind": "slot",
+        "fills": "Major Electives",
+        "reasons": [
+          "counts toward: Major Electives",
+          "you did well in its prerequisites"
+        ],
+        "open_sections": 2
+      },
+      {
+        "code": "CSCS 460",
+        "title": "Deep Learning",
+        "credits": 3,
+        "kind": "slot",
+        "fills": "Major Electives",
+        "reasons": [
+          "counts toward: Major Electives",
+          "you did well in its prerequisites"
+        ],
+        "open_sections": 1
+      },
+      {
+        "code": "CSCS 470",
+        "title": "Data Mining and Analytics",
+        "credits": 3,
+        "kind": "slot",
+        "fills": "Major Electives",
+        "reasons": [
+          "counts toward: Major Electives",
+          "you did well in its prerequisites"
+        ],
+        "open_sections": 2
+      },
+      {
+        "code": "CSCS 450",
+        "title": "Web and Mobile Application Development",
+        "credits": 3,
+        "kind": "slot",
+        "fills": "Major Electives",
+        "reasons": [
+          "counts toward: Major Electives"
+        ],
+        "open_sections": 2
+      },
+      {
+        "code": "CSCS 485",
+        "title": "Human Computer Interaction",
+        "credits": 3,
+        "kind": "slot",
+        "fills": "Major Electives",
+        "reasons": [
+          "counts toward: Major Electives"
+        ],
+        "open_sections": 3
+      },
+      {
+        "code": "CSCS 490",
+        "title": "Numerical Computing and Research Methods",
+        "credits": 3,
+        "kind": "slot",
+        "fills": "Major Electives",
+        "reasons": [
+          "counts toward: Major Electives"
+        ],
+        "open_sections": 1
+      },
+      {
+        "code": "CSCS 495",
+        "title": "Technology Entrepreneurship and Business",
+        "credits": 3,
+        "kind": "slot",
+        "fills": "Major Electives",
+        "reasons": [
+          "counts toward: Major Electives"
+        ],
+        "open_sections": 1
+      }
+    ]
+  },
+  "review": {
+    "ok": true,
+    "problems": [],
+    "drop": [],
+    "notes": []
+  },
+  "explanation": "This 12-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 497B is required for graduation. You can finish in 8 semesters at 15 credit hours per semester.",
+  "tool_log": [
+    "[Tool Called]: Interest & Goal Extractor \u2014 interests=-, credits=None, target=None, wants_plan=True [rules] (0.0s)",
+    "[Tool Called]: Transcript Reader \u2014 35 completed, 0 in progress, 0 registered, CGPA 3.43 (0.0s)",
+    "[Tool Called]: Course Catalog Search \u2014 77 sections offered in 2027SP; 37 courses in all departments (0.0s)",
+    "[Tool Called]: Eligibility Checker \u2014 8 eligible, 0 blocked, credit target 14, on track (0.0s)",
+    "[Tool Called]: Timetable Builder \u2014 3 option(s): 12 cr, 12 cr, 12 cr (0.0s)",
+    "[Tool Called]: Plan Reviewer \u2014 all options pass (0.0s)"
+  ]
+}

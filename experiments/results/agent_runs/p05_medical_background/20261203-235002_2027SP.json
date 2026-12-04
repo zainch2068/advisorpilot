@@ -1,0 +1,1044 @@
+{
+  "saved_at": "2026-12-03T23:50:02",
+  "term": "2027SP",
+  "answers": {
+    "credits": 18,
+    "current_semester": 2,
+    "target_semesters": 8,
+    "use_summer": "no",
+    "interests": null,
+    "term": "2027SP"
+  },
+  "goal": {
+    "interests": [],
+    "career_goal": "",
+    "credits_per_semester": 18,
+    "target_semesters": null,
+    "use_summer": null,
+    "wants_plan": true,
+    "source": "rules"
+  },
+  "plan": {
+    "gap": {
+      "requirements": [
+        {
+          "id": "r0",
+          "group": "General Education",
+          "type": "all_of",
+          "note": "",
+          "done": [
+            "UNIV 100",
+            "WRCM 101"
+          ],
+          "missing": [
+            "URDU 101",
+            "WRCM 102",
+            "PKST 101"
+          ],
+          "complete": false
+        },
+        {
+          "id": "r5",
+          "group": "Mathematics",
+          "type": "all_of",
+          "note": "",
+          "done": [],
+          "missing": [
+            "MATH 120",
+            "STAT 210",
+            "MATH 230"
+          ],
+          "complete": false
+        },
+        {
+          "id": "r6",
+          "group": "Core Courses",
+          "type": "all_of",
+          "note": "",
+          "done": [
+            "COMP 102"
+          ],
+          "missing": [
+            "COMP 111",
+            "COMP 113",
+            "COMP 200",
+            "COMP 206",
+            "COMP 220",
+            "COMP 300",
+            "COMP 301",
+            "COMP 302",
+            "COMP 303",
+            "COMP 311",
+            "COMP 360",
+            "COMP 401",
+            "COMP 410",
+            "COMP 420",
+            "COMP 451",
+            "COMP 497A",
+            "COMP 497B"
+          ],
+          "complete": false
+        },
+        {
+          "id": "r8",
+          "group": "Deficiency courses",
+          "type": "all_of",
+          "note": "pre-medical background",
+          "done": [],
+          "missing": [
+            "MATH 101",
+            "MATH 102"
+          ],
+          "complete": false
+        },
+        {
+          "id": "r1",
+          "group": "Religious studies",
+          "type": "one_of",
+          "note": "",
+          "done": [
+            "ISLM 101"
+          ],
+          "options": [],
+          "complete": true
+        },
+        {
+          "id": "r2",
+          "group": "Humanities",
+          "type": "n_from_depts",
+          "note": "",
+          "done": [],
+          "depts": [
+            "ENGL",
+            "MCOM",
+            "PHIL",
+            "URDU"
+          ],
+          "count_left": 2,
+          "min_credits": 0.0,
+          "complete": false
+        },
+        {
+          "id": "r3",
+          "group": "Social Sciences",
+          "type": "n_from_depts",
+          "note": "",
+          "done": [],
+          "depts": [
+            "ECON",
+            "PSYC",
+            "SOCL"
+          ],
+          "count_left": 2,
+          "min_credits": 0.0,
+          "complete": false
+        },
+        {
+          "id": "r4",
+          "group": "Science Lab",
+          "type": "n_from_depts",
+          "note": "",
+          "done": [],
+          "depts": [
+            "BIOL",
+            "CHEM",
+            "PHYS"
+          ],
+          "count_left": 1,
+          "min_credits": 4.0,
+          "complete": false
+        },
+        {
+          "id": "r7",
+          "group": "Major Electives",
+          "type": "credits_from",
+          "note": "",
+          "done": [],
+          "depts": [
+            "CSCS"
+          ],
+          "credits_left": 21.0,
+          "complete": false
+        }
+      ],
+      "must_take": [
+        "URDU 101",
+        "WRCM 102",
+        "PKST 101",
+        "MATH 120",
+        "STAT 210",
+        "MATH 230",
+        "COMP 111",
+        "COMP 113",
+        "COMP 200",
+        "COMP 206",
+        "COMP 220",
+        "COMP 300",
+        "COMP 301",
+        "COMP 302",
+        "COMP 303",
+        "COMP 311",
+        "COMP 360",
+        "COMP 401",
+        "COMP 410",
+        "COMP 420",
+        "COMP 451",
+        "COMP 497A",
+        "COMP 497B",
+        "MATH 101",
+        "MATH 102"
+      ],
+      "choices": [],
+      "slots": [
+        {
+          "id": "r2",
+          "group": "Humanities",
+          "type": "n_from_depts",
+          "note": "",
+          "done": [],
+          "depts": [
+            "ENGL",
+            "MCOM",
+            "PHIL",
+            "URDU"
+          ],
+          "count_left": 2,
+          "min_credits": 0.0,
+          "complete": false
+        },
+        {
+          "id": "r3",
+          "group": "Social Sciences",
+          "type": "n_from_depts",
+          "note": "",
+          "done": [],
+          "depts": [
+            "ECON",
+            "PSYC",
+            "SOCL"
+          ],
+          "count_left": 2,
+          "min_credits": 0.0,
+          "complete": false
+        },
+        {
+          "id": "r4",
+          "group": "Science Lab",
+          "type": "n_from_depts",
+          "note": "",
+          "done": [],
+          "depts": [
+            "BIOL",
+            "CHEM",
+            "PHYS"
+          ],
+          "count_left": 1,
+          "min_credits": 4.0,
+          "complete": false
+        },
+        {
+          "id": "r7",
+          "group": "Major Electives",
+          "type": "credits_from",
+          "note": "",
+          "done": [],
+          "depts": [
+            "CSCS"
+          ],
+          "credits_left": 21.0,
+          "complete": false
+        }
+      ],
+      "passed": [
+        "COMP 102",
+        "ISLM 101",
+        "UNIV 100",
+        "WRCM 101"
+      ],
+      "credits_earned": 12.0,
+      "credits_left": 108.0,
+      "upper_done": 0,
+      "upper_left": 0
+    },
+    "cgpa": {
+      "cgpa": 3.57,
+      "cgpa_calculated": 3.57,
+      "major_cgpa": 3.7,
+      "warnings": []
+    },
+    "retakes": [],
+    "deficiency": {
+      "applies": true,
+      "status": "answered",
+      "courses": [
+        "MATH 101",
+        "MATH 102"
+      ],
+      "total_credits": null,
+      "note": "pre-medical background"
+    },
+    "feasibility": {
+      "credits_left": 108.0,
+      "load": 18,
+      "summer_credits": 0,
+      "target_semesters": 8,
+      "current_semester": 2,
+      "semesters_left": 7,
+      "capacity": 126,
+      "danger": false,
+      "final_target": 8,
+      "terms": [
+        "2027SP",
+        "2027FA",
+        "2028SP",
+        "2028FA",
+        "2029SP",
+        "2029FA",
+        "2030SP"
+      ],
+      "message": "You can finish in 8 semesters at 18 credit hours per semester.",
+      "caps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ]
+    },
+    "term": "2027SP",
+    "term_name": "Spring 2027",
+    "credit_target": 18,
+    "options": [
+      {
+        "courses": [
+          {
+            "code": "COMP 401",
+            "title": "Professional Ethics in Computing",
+            "credits": 3,
+            "section": "A",
+            "instructor": "M Iqbal",
+            "available": 5,
+            "meetings": [
+              {
+                "days": "MWF",
+                "start": "12:30",
+                "end": "13:20",
+                "room": "SBLOCK S282"
+              }
+            ],
+            "kind": "required",
+            "fills": "Core Courses",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "MATH 101",
+            "title": "Pre-Calculus I",
+            "credits": 3,
+            "section": "A",
+            "instructor": "H Butt",
+            "available": 20,
+            "meetings": [
+              {
+                "days": "TR",
+                "start": "14:00",
+                "end": "15:15",
+                "room": "SBLOCK S282"
+              }
+            ],
+            "kind": "required",
+            "fills": "Deficiency courses",
+            "hard": false,
+            "reasons": [
+              "required for graduation",
+              "unlocks MATH 102"
+            ]
+          },
+          {
+            "code": "MATH 120",
+            "title": "Calculus I",
+            "credits": 3,
+            "section": "A",
+            "instructor": "N Malik",
+            "available": 12,
+            "meetings": [
+              {
+                "days": "MW",
+                "start": "09:30",
+                "end": "10:45",
+                "room": "SBLOCK S414"
+              }
+            ],
+            "kind": "required",
+            "fills": "Mathematics",
+            "hard": false,
+            "reasons": [
+              "required for graduation",
+              "unlocks MATH 230"
+            ]
+          },
+          {
+            "code": "STAT 210",
+            "title": "Probability and Statistics",
+            "credits": 3,
+            "section": "A",
+            "instructor": "A Khan",
+            "available": 20,
+            "meetings": [
+              {
+                "days": "TR",
+                "start": "11:00",
+                "end": "12:15",
+                "room": "SBLOCK S177"
+              }
+            ],
+            "kind": "required",
+            "fills": "Mathematics",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "URDU 101",
+            "title": "Urdu Language",
+            "credits": 3,
+            "section": "B",
+            "instructor": "N Malik",
+            "available": 30,
+            "meetings": [
+              {
+                "days": "MW",
+                "start": "14:00",
+                "end": "15:15",
+                "room": "SBLOCK S375"
+              }
+            ],
+            "kind": "required",
+            "fills": "General Education",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "WRCM 102",
+            "title": "Writing and Communication II",
+            "credits": 3,
+            "section": "A",
+            "instructor": "S Raza",
+            "available": 5,
+            "meetings": [
+              {
+                "days": "MW",
+                "start": "11:00",
+                "end": "12:15",
+                "room": "SBLOCK S160"
+              }
+            ],
+            "kind": "required",
+            "fills": "General Education",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          }
+        ],
+        "total_credits": 18.0,
+        "hard_count": 0,
+        "validation": {
+          "ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      {
+        "courses": [
+          {
+            "code": "COMP 401",
+            "title": "Professional Ethics in Computing",
+            "credits": 3,
+            "section": "A",
+            "instructor": "M Iqbal",
+            "available": 5,
+            "meetings": [
+              {
+                "days": "MWF",
+                "start": "12:30",
+                "end": "13:20",
+                "room": "SBLOCK S282"
+              }
+            ],
+            "kind": "required",
+            "fills": "Core Courses",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "MATH 101",
+            "title": "Pre-Calculus I",
+            "credits": 3,
+            "section": "A",
+            "instructor": "H Butt",
+            "available": 20,
+            "meetings": [
+              {
+                "days": "TR",
+                "start": "14:00",
+                "end": "15:15",
+                "room": "SBLOCK S282"
+              }
+            ],
+            "kind": "required",
+            "fills": "Deficiency courses",
+            "hard": false,
+            "reasons": [
+              "required for graduation",
+              "unlocks MATH 102"
+            ]
+          },
+          {
+            "code": "STAT 210",
+            "title": "Probability and Statistics",
+            "credits": 3,
+            "section": "A",
+            "instructor": "A Khan",
+            "available": 20,
+            "meetings": [
+              {
+                "days": "TR",
+                "start": "11:00",
+                "end": "12:15",
+                "room": "SBLOCK S177"
+              }
+            ],
+            "kind": "required",
+            "fills": "Mathematics",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "PKST 101",
+            "title": "Pakistan Studies",
+            "credits": 3,
+            "section": "B",
+            "instructor": "F Ahmed",
+            "available": 15,
+            "meetings": [
+              {
+                "days": "MW",
+                "start": "09:30",
+                "end": "10:45",
+                "room": "SBLOCK S367"
+              }
+            ],
+            "kind": "required",
+            "fills": "General Education",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "URDU 101",
+            "title": "Urdu Language",
+            "credits": 3,
+            "section": "B",
+            "instructor": "N Malik",
+            "available": 30,
+            "meetings": [
+              {
+                "days": "MW",
+                "start": "14:00",
+                "end": "15:15",
+                "room": "SBLOCK S375"
+              }
+            ],
+            "kind": "required",
+            "fills": "General Education",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "WRCM 102",
+            "title": "Writing and Communication II",
+            "credits": 3,
+            "section": "A",
+            "instructor": "S Raza",
+            "available": 5,
+            "meetings": [
+              {
+                "days": "MW",
+                "start": "11:00",
+                "end": "12:15",
+                "room": "SBLOCK S160"
+              }
+            ],
+            "kind": "required",
+            "fills": "General Education",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          }
+        ],
+        "total_credits": 18.0,
+        "hard_count": 0,
+        "validation": {
+          "ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      {
+        "courses": [
+          {
+            "code": "MATH 101",
+            "title": "Pre-Calculus I",
+            "credits": 3,
+            "section": "A",
+            "instructor": "H Butt",
+            "available": 20,
+            "meetings": [
+              {
+                "days": "TR",
+                "start": "14:00",
+                "end": "15:15",
+                "room": "SBLOCK S282"
+              }
+            ],
+            "kind": "required",
+            "fills": "Deficiency courses",
+            "hard": false,
+            "reasons": [
+              "required for graduation",
+              "unlocks MATH 102"
+            ]
+          },
+          {
+            "code": "MATH 120",
+            "title": "Calculus I",
+            "credits": 3,
+            "section": "A",
+            "instructor": "N Malik",
+            "available": 12,
+            "meetings": [
+              {
+                "days": "MW",
+                "start": "09:30",
+                "end": "10:45",
+                "room": "SBLOCK S414"
+              }
+            ],
+            "kind": "required",
+            "fills": "Mathematics",
+            "hard": false,
+            "reasons": [
+              "required for graduation",
+              "unlocks MATH 230"
+            ]
+          },
+          {
+            "code": "STAT 210",
+            "title": "Probability and Statistics",
+            "credits": 3,
+            "section": "A",
+            "instructor": "A Khan",
+            "available": 20,
+            "meetings": [
+              {
+                "days": "TR",
+                "start": "11:00",
+                "end": "12:15",
+                "room": "SBLOCK S177"
+              }
+            ],
+            "kind": "required",
+            "fills": "Mathematics",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "PKST 101",
+            "title": "Pakistan Studies",
+            "credits": 3,
+            "section": "A",
+            "instructor": "M Iqbal",
+            "available": 12,
+            "meetings": [
+              {
+                "days": "MWF",
+                "start": "12:30",
+                "end": "13:20",
+                "room": "SBLOCK S364"
+              }
+            ],
+            "kind": "required",
+            "fills": "General Education",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "URDU 101",
+            "title": "Urdu Language",
+            "credits": 3,
+            "section": "B",
+            "instructor": "N Malik",
+            "available": 30,
+            "meetings": [
+              {
+                "days": "MW",
+                "start": "14:00",
+                "end": "15:15",
+                "room": "SBLOCK S375"
+              }
+            ],
+            "kind": "required",
+            "fills": "General Education",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          },
+          {
+            "code": "WRCM 102",
+            "title": "Writing and Communication II",
+            "credits": 3,
+            "section": "A",
+            "instructor": "S Raza",
+            "available": 5,
+            "meetings": [
+              {
+                "days": "MW",
+                "start": "11:00",
+                "end": "12:15",
+                "room": "SBLOCK S160"
+              }
+            ],
+            "kind": "required",
+            "fills": "General Education",
+            "hard": false,
+            "reasons": [
+              "required for graduation"
+            ]
+          }
+        ],
+        "total_credits": 18.0,
+        "hard_count": 0,
+        "validation": {
+          "ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    ],
+    "message": null,
+    "blocked": [
+      {
+        "code": "COMP 220",
+        "title": "Data Structures",
+        "why": "missing prerequisite: COMP 113"
+      },
+      {
+        "code": "COMP 300",
+        "title": "Software Engineering",
+        "why": "missing prerequisite: COMP 200"
+      },
+      {
+        "code": "COMP 301",
+        "title": "Operating Systems",
+        "why": "missing prerequisite: COMP 206"
+      },
+      {
+        "code": "COMP 302",
+        "title": "Database Systems",
+        "why": "missing prerequisite: COMP 220"
+      },
+      {
+        "code": "COMP 303",
+        "title": "Design and Analysis of Algorithms",
+        "why": "missing prerequisite: COMP 220"
+      },
+      {
+        "code": "COMP 311",
+        "title": "Computer Networks",
+        "why": "missing prerequisite: COMP 206"
+      },
+      {
+        "code": "COMP 360",
+        "title": "Artificial Intelligence",
+        "why": "missing prerequisite: COMP 220"
+      },
+      {
+        "code": "COMP 410",
+        "title": "Parallel and Distributed Computing",
+        "why": "missing prerequisite: COMP 301"
+      },
+      {
+        "code": "COMP 420",
+        "title": "Theory of Automata",
+        "why": "missing prerequisite: COMP 303"
+      },
+      {
+        "code": "COMP 451",
+        "title": "Compiler Construction",
+        "why": "missing prerequisite: COMP 303"
+      },
+      {
+        "code": "COMP 497A",
+        "title": "Senior Project I",
+        "why": "missing prerequisite: COMP 300"
+      },
+      {
+        "code": "COMP 497B",
+        "title": "Senior Project II",
+        "why": "missing prerequisite: COMP 497A"
+      },
+      {
+        "code": "CSCS 440",
+        "title": "Network Security",
+        "why": "missing prerequisite: COMP 311"
+      },
+      {
+        "code": "CSCS 450",
+        "title": "Web and Mobile Application Development",
+        "why": "missing prerequisite: COMP 200"
+      },
+      {
+        "code": "CSCS 455",
+        "title": "Machine Learning",
+        "why": "missing prerequisite: STAT 210"
+      },
+      {
+        "code": "CSCS 460",
+        "title": "Deep Learning",
+        "why": "missing prerequisite: CSCS 455"
+      },
+      {
+        "code": "CSCS 470",
+        "title": "Data Mining and Analytics",
+        "why": "missing prerequisite: COMP 302"
+      },
+      {
+        "code": "CSCS 480",
+        "title": "Cloud Computing",
+        "why": "missing prerequisite: COMP 311"
+      },
+      {
+        "code": "CSCS 485",
+        "title": "Human Computer Interaction",
+        "why": "missing prerequisite: COMP 200"
+      },
+      {
+        "code": "CSCS 490",
+        "title": "Numerical Computing and Research Methods",
+        "why": "missing prerequisite: MATH 230"
+      },
+      {
+        "code": "MATH 102",
+        "title": "Pre-Calculus II",
+        "why": "missing prerequisite: MATH 101"
+      },
+      {
+        "code": "MATH 230",
+        "title": "Linear Algebra",
+        "why": "missing prerequisite: MATH 120"
+      }
+    ],
+    "not_offered": [
+      "COMP 111",
+      "COMP 113",
+      "COMP 200",
+      "COMP 206"
+    ],
+    "prerequisites_read": {
+      "COMP 220": "COMP 113",
+      "COMP 300": "COMP 200",
+      "COMP 301": "COMP 206",
+      "COMP 302": "COMP 220",
+      "COMP 303": "COMP 220",
+      "COMP 311": "COMP 206",
+      "COMP 360": "COMP 220",
+      "COMP 401": "None",
+      "COMP 410": "COMP 301",
+      "COMP 420": "COMP 303",
+      "COMP 451": "COMP 303",
+      "COMP 497A": "COMP 300",
+      "COMP 497B": "COMP 497A",
+      "PKST 101": "None",
+      "URDU 101": "None",
+      "MATH 101": "None",
+      "MATH 102": "MATH 101",
+      "MATH 120": "None",
+      "MATH 230": "MATH 120",
+      "STAT 210": "None",
+      "WRCM 102": "None",
+      "CSCS 440": "COMP 311",
+      "CSCS 450": "COMP 200",
+      "CSCS 455": "STAT 210",
+      "CSCS 460": "CSCS 455",
+      "CSCS 470": "COMP 302",
+      "CSCS 480": "COMP 311",
+      "CSCS 485": "COMP 200",
+      "CSCS 490": "MATH 230",
+      "CSCS 495": "None",
+      "BIOL 101": "None",
+      "PHIL 101": "None",
+      "MCOM 101": "None"
+    },
+    "eligible": [
+      {
+        "code": "COMP 401",
+        "title": "Professional Ethics in Computing",
+        "credits": 3,
+        "kind": "required",
+        "fills": "Core Courses",
+        "reasons": [
+          "required for graduation"
+        ],
+        "open_sections": 1
+      },
+      {
+        "code": "MATH 101",
+        "title": "Pre-Calculus I",
+        "credits": 3,
+        "kind": "required",
+        "fills": "Deficiency courses",
+        "reasons": [
+          "required for graduation",
+          "unlocks MATH 102"
+        ],
+        "open_sections": 1
+      },
+      {
+        "code": "MATH 120",
+        "title": "Calculus I",
+        "credits": 3,
+        "kind": "required",
+        "fills": "Mathematics",
+        "reasons": [
+          "required for graduation",
+          "unlocks MATH 230"
+        ],
+        "open_sections": 1
+      },
+      {
+        "code": "STAT 210",
+        "title": "Probability and Statistics",
+        "credits": 3,
+        "kind": "required",
+        "fills": "Mathematics",
+        "reasons": [
+          "required for graduation"
+        ],
+        "open_sections": 3
+      },
+      {
+        "code": "PKST 101",
+        "title": "Pakistan Studies",
+        "credits": 3,
+        "kind": "required",
+        "fills": "General Education",
+        "reasons": [
+          "required for graduation"
+        ],
+        "open_sections": 2
+      },
+      {
+        "code": "URDU 101",
+        "title": "Urdu Language",
+        "credits": 3,
+        "kind": "required",
+        "fills": "General Education",
+        "reasons": [
+          "required for graduation"
+        ],
+        "open_sections": 2
+      },
+      {
+        "code": "WRCM 102",
+        "title": "Writing and Communication II",
+        "credits": 3,
+        "kind": "required",
+        "fills": "General Education",
+        "reasons": [
+          "required for graduation"
+        ],
+        "open_sections": 3
+      },
+      {
+        "code": "CSCS 495",
+        "title": "Technology Entrepreneurship and Business",
+        "credits": 3,
+        "kind": "slot",
+        "fills": "Major Electives",
+        "reasons": [
+          "counts toward: Major Electives"
+        ],
+        "open_sections": 1
+      },
+      {
+        "code": "BIOL 101",
+        "title": "Biology with Lab",
+        "credits": 4,
+        "kind": "slot",
+        "fills": "Science Lab",
+        "reasons": [
+          "counts toward: Science Lab"
+        ],
+        "open_sections": 3
+      },
+      {
+        "code": "PHIL 101",
+        "title": "Introduction to Philosophy",
+        "credits": 3,
+        "kind": "slot",
+        "fills": "Humanities",
+        "reasons": [
+          "counts toward: Humanities"
+        ],
+        "open_sections": 1
+      },
+      {
+        "code": "MCOM 101",
+        "title": "Introduction to Media Studies",
+        "credits": 3,
+        "kind": "slot",
+        "fills": "Humanities",
+        "reasons": [
+          "counts toward: Humanities"
+        ],
+        "open_sections": 2
+      }
+    ]
+  },
+  "review": {
+    "ok": true,
+    "problems": [],
+    "drop": [],
+    "notes": []
+  },
+  "explanation": "This 18-credit plan for Spring 2027 has no time clashes and only courses you are eligible for. COMP 401, MATH 101, MATH 120, STAT 210, URDU 101, WRCM 102 are required for graduation. You can finish in 8 semesters at 18 credit hours per semester.",
+  "tool_log": [
+    "[Tool Called]: Interest & Goal Extractor \u2014 interests=-, credits=18, target=None, wants_plan=True [rules] (0.0s)",
+    "[Tool Called]: Transcript Reader \u2014 4 completed, 0 in progress, 0 registered, CGPA 3.57 (0.0s)",
+    "[Tool Called]: Course Catalog Search \u2014 77 sections offered in 2027SP; 37 courses in all departments (0.0s)",
+    "[Tool Called]: Eligibility Checker \u2014 11 eligible, 22 blocked, credit target 18, on track (0.0s)",
+    "[Tool Called]: Timetable Builder \u2014 3 option(s): 18 cr, 18 cr, 18 cr (0.04s)",
+    "[Tool Called]: Plan Reviewer \u2014 all options pass (0.0s)"
+  ]
+}

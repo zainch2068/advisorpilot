@@ -1,0 +1,82 @@
+Unofficial Transcript
+Name
+Student, Test Person
+House 1 Test Street, Lahore
+test.person@example.com
+Current Information
+Major
+Computer Science
+(Undergraduate Classes)
+Show/Hide 2027 Spring
+Dept	Crse	Sec	Title	Days	Time	Building		Instr	Gr	Att	Ern	Pts	GPA
+COMP	311	A	Computer Networks	T R	09:00/10:50	SBLOCK	S120	M Mushtaq	START:	02/01/2027
+COMP	401	B	Ethics for Computing Professiona	M	02:00/02:50	SBLOCK	S216	S Nasim	START:	02/01/2027
+COMP	410	B	Parallel and Distributed Computi	T R	11:00/12:15	SBLOCK	S317	S Nasim	START:	02/01/2027
+COMP	451	A	Compiler Construction	M	11:00/12:50	SBLOCK	S218	M Butt	START:	02/01/2027
+				W	11:00/12:50	SBLOCK	S215	M Butt	START:	02/01/2027
+CSCS	201	A	Multivariate Calculus	M W F	09:00/09:50	SBLOCK	S412	F Jamil	START:	02/01/2027
+CSCS	313	A	Software Requirements Engineerin	T R	02:00/03:15	SBLOCK	S317	S Toor	START:	02/01/2027
+Term Totals	0	0	0	0
+Show/Hide 2026 Fall
+Dept	Crse	Sec	Title	Days	Time	Building		Instr	Gr	Att	Ern	Pts	GPA
+COMP	301	B	Operating Systems	T R	01:00/02:50	SBLOCK	S319	M Chaudhry	START:	08/31/2026
+COMP	303	C	Design and Analysis of Algorithm	M W F	10:00/10:50	SBLOCK	S219	S Nasim	START:	08/31/2026
+COMP	360	A	Introduction to Artificial Intel	T	11:00/12:50	SBLOCK	S215	A Khanum	START:	08/31/2026
+				R	11:00/12:50	SBLOCK	S319	A Khanum	START:	08/31/2026
+CSCS	320	B	Numerical Computing	T R	09:30/10:45	SBLOCK	S317	A Nadeem	START:	08/31/2026
+CSCS	321	A	Cyber Security	M W	11:00/12:50	SBLOCK	S219	M Butt	START:	08/31/2026
+GEOG	101	A	Fundamentals of Geography	M W F	08:00/08:50	EBLOCK	E228	A Iqbal	START:	08/31/2026
+Term Totals	0	0	0	0
+Vice Rector's List	Show/Hide 2026 Spring
+Dept	Crse	Sec	Title	Days	Time	Building		Instr	Gr	Att	Ern	Pts	GPA
+COMP	213	A	Database Systems	M W	10:00/11:50	SBLOCK	S320	S Abbasi	A	3	3	12
+COMP	300	B	Computer Organization with Assem	T R	11:00/12:50	SBLOCK	S218	A Khan	A	3	3	12
+COMP	302	A	Theory of Automata	M W F	08:00/08:50	SBLOCK	S215	A Yousaf	A	3	3	12
+CSCS	203	C	Differential Equations	T R	09:30/10:45	SBLOCK	S413	S Iqbal	A	3	3	12
+STAT	115	A	Probability and Statistics	T R	02:00/03:15	SBLOCK	S425	A Sarwar	A	3	3	12
+Term Totals	15.00	15.00	60.00	4.000
+Show/Hide 2025 Fall
+Dept	Crse	Sec	Title	Days	Time	Building		Instr	Gr	Att	Ern	Pts	GPA
+COMP	200	B	Data Structures and Algorithms	T	08:00/10:50	SBLOCK	S319	N Ashraf	B+	4	4	13.2
+				M W F	12:00/12:50	SBLOCK	S317	N Ashraf
+COMP	206	B	Hardware Logic and Design	T	02:00/03:50	SBLOCK	S027	S Minhas	A	3	3	12
+				R	02:00/03:50	SBLOCK	S215	S Minhas
+COMP	220	B	Software Engineering	M W F	02:00/02:50	SBLOCK	S317	S Toor	A	3	3	12
+CSCS	202	C	Computational Linear Algebra	M W F	03:00/03:50	SBLOCK	S417	S Iqbal	A	3	3	12
+PSYC	100	D	Introduction To psychology	M W F	11:00/11:50	EBLOCK	E038	U Ashiq	A	3	3	12
+Term Totals	16.00	16.00	61.20	3.825
+Show/Hide 2025 Summer
+Dept	Crse	Sec	Title	Days	Time	Building		Instr	Gr	Att	Ern	Pts	GPA
+MATH	111	A	Calculus and Analytical Geometry	MTWRF	09:45/11:15	SBLOCK	S416	F Janjua	A	3	3	12
+Term Totals	3.00	3.00	12.00	4.000
+Show/Hide 2025 Spring
+Dept	Crse	Sec	Title	Days	Time	Building		Instr	Gr	Att	Ern	Pts	GPA
+BIOL	105	B	General Zoology	M W F	10:00/10:50	SBLOCK	S312	S Dogar	A	4	4	16
+COMP	111	A	Programming II	M W F	09:00/09:50	SBLOCK	S317	N Ashraf	A	4	4	16
+COMP	113	A	Discrete Mathematics	T R	11:00/12:15	SBLOCK	S216	M Chaudhry	A-	3	3	11.1
+ENGL	201	B	Intro to English literature	T R	12:30/01:45	EBLOCK	E222	R Wasif	A	3	3	12
+MATH	102	A	Calculus 1	M W F	12:00/12:50	SBLOCK	S412	N Shahid	A-	3	3	11.1
+Term Totals	17.00	17.00	66.20	3.894
+Show/Hide 2024 Fall
+Dept	Crse	Sec	Title	Days	Time	Building		Instr	Gr	Att	Ern	Pts	GPA
+COMP	102	E	Programming I	M	02:00/04:50	SBLOCK	S319	S Nasim	A-	4	4	14.8
+CSCS	105	A	*Basic Electronics	T R	11:00/12:15	SBLOCK	S029	H Latif	A	4	4	16
+ISLM	101	C	Islamic Education	T R	08:00/09:15	EBLOCK	E244	H Ahmad	A	3	3	12
+MATH	101	A	Pre-Calculus & Trigonometry	M W F	09:00/09:50	SBLOCK	S412	S Iqbal	A	3	3	12
+WRCM	102	K	Writing and Communication II	M W F	12:00/12:50	SBLOCK	S213	S Mir	A	3	3	12
+Term Totals	17.00	17.00	66.80	3.929
+Show/Hide 2024 Spring
+Dept	Crse	Sec	Title	Days	Time	Building		Instr	Gr	Att	Ern	Pts	GPA
+EDUC	110	B	Foundations of Education	M W F	09:00/09:50	EBLOCK	E101	R. Farooq	A	3	3	12
+MCOM	101	C	Introduction to Communication Studies	M W F	10:00/10:50	EBLOCK	E222	A Amir	A	3	3	12
+SOCL	100	D	Introduction to Sociology	M W F	11:00/11:50	EBLOCK	E139	S Shahid	A	3	3	12
+UNIV	100	C	Foundation of University Education	MTWRF	10:00/01:00	EBLOCK	E101	M Yousaf	A-	3	3	11.1
+WRCM	101	K	Writing and Communication I	T R	03:30/04:45	SBLOCK	S213	R Wasif	A	3	3	12
+Term Totals	15.00	15.00	59.10	3.940
+Undergraduate Totals
+Cr Enrl	Cr Att	Cr Ern	Qual Pts	GPA
+117	83	83	325.3	3.919
+Overall Undergraduate Totals
+117	83	83	325.3	3.919
+Waiting List
+Not on the Wait List for any future courses.
